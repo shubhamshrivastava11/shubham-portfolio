@@ -286,10 +286,10 @@ const projects = [
     id: 'locus',
     slug: 'locus', index: '06', tag: 'AI · Organizational Memory',
     title: 'Locus AI',
-    company: 'Founder & CEO · AI PM Bootcamp', period: '2026',
+    company: 'Product & Program Lead · AI PM Bootcamp', period: '2026',
     heroValue: '40+', heroLabel: 'users, MVP 01 live',
     hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. Critical workplace context is fragmented across conversations, emails, documents, teams, tools, and time. Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. MVP 01 is live across Slack, Gmail, and Notion, with grounded retrieval, source citations, and a Memory Explorer, now in controlled adoption with 40+ users across 20+ workplace connectors. MVP 02, Memory Intelligence, is in development to track how organizational context evolves: freshness, supersession, conflict detection, and provenance. Validated through 30+ customer conversations and a full product designed end-to-end in Figma while leading a 15+ person team.",
-    scope: 'Founder & CEO · leading a distributed team of 15+ · 30+ customer conversations · 40+ users in controlled adoption · 20+ connectors · 40+ screens designed in Figma · live at locusaiapp.com.',
+    scope: 'Product & Program Lead · leading a distributed team of 15+ · 30+ customer conversations · 40+ users in controlled adoption · 20+ connectors · 40+ screens designed in Figma · live at locusaiapp.com.',
     aiNote: 'Grounded retrieval with source citations, every answer traced through a Memory → Citation → View Original trust flow back to its source in Slack, Gmail, or Notion. MVP 02 adds Canonical Memory Objects to track how that memory changes over time.',
     metrics: [
       { value: '30+', label: 'Customer conversations' },
@@ -454,7 +454,7 @@ function LocusFlowDiagram() {
 
 /* ── Experience & education ── */
 const timeline = [
-  { type: 'work', period: '2026 – Present', role: 'Founder & CEO',
+  { type: 'work', period: '2026 – Present', role: 'Product & Program Lead',
     org: 'Locus AI', location: 'Remote', domain: 'AI · Organizational Memory', accent: '#84CC16', brand: 'locus',
     keyResult: { value: '15+', label: 'Team members led across 5 disciplines' },
     bullets: [
@@ -543,6 +543,7 @@ const TAG_BRAND = {
 };
 
 const skills = [
+  { group: 'Program Leadership', items: ['Cross-functional Program Delivery', 'Portfolio Governance', 'Risk & Dependency Management', 'Stakeholder Alignment', 'Resource & Capacity Planning'] },
   { group: 'AI & ML',           items: ['LLMs', 'RAG', 'NLP', 'Prompt Engineering', 'Anomaly Detection', 'GenAI', 'ML Evaluation'] },
   { group: 'Product',           items: ['PRD Authoring', 'Roadmapping', 'OKRs', 'A/B Testing', 'Cohort Analysis', 'ICE/RICE', 'UAT', 'GTM Strategy', 'User Research'] },
   { group: 'Data & Analytics',  items: ['SQL', 'Python', 'Power BI', 'Tableau', 'Amplitude', 'Mixpanel', 'Data Governance'] },
@@ -743,7 +744,7 @@ export default function App() {
                   <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: C.green }}/>
                 </span>
                 <span style={{ fontSize: '0.6875rem', color: C.muted, letterSpacing: '0.08em', fontWeight: 500, textTransform: 'uppercase' }}>
-                  Open to Senior PM · Staff PM · NYC or Remote
+                  Open to Senior PM · Program Manager · NYC or Remote
                 </span>
               </motion.div>
 
@@ -754,7 +755,7 @@ export default function App() {
 
               {/* Title */}
               <motion.p {...up(0.07)} style={{ fontSize: 'clamp(1rem,2vw,1.25rem)', fontWeight: 600, letterSpacing: '-0.01em', marginBottom: '16px' }}>
-                <span style={G}>AI Product Leader</span>
+                <span style={G}>Program & Product Leader</span>
                 <span style={{ color: C.subtle }}> · Enterprise & Consumer</span>
               </motion.p>
 
@@ -775,7 +776,7 @@ export default function App() {
 
               {/* Bio */}
               <motion.p {...up(0.1)} style={{ fontSize: '0.9375rem', color: C.muted, maxWidth: '480px', marginBottom: '18px', lineHeight: 1.75 }}>
-                I ship AI-native products in regulated domains and build 0→1 bets that find product-market fit. From founding Locus AI and HeyFurnish from scratch to leading a $75M+ AI portfolio at J&J, I lead with discovery, move fast with data, and own outcomes end-to-end.
+                I ship AI-native products in regulated domains, build 0→1 bets that find product-market fit, and orchestrate multi-initiative programs across cross-functional, global teams. From founding Locus AI and HeyFurnish from scratch to leading a $75M+ AI portfolio at J&J, I lead with discovery, move fast with data, and own outcomes end-to-end.
               </motion.p>
 
               {/* Where I'm best leveraged */}
@@ -787,6 +788,8 @@ export default function App() {
                   <span style={{ color: C.purple }}>0→1 consumer products</span>
                   <span style={{ color: C.subtle }}> &nbsp;·&nbsp; </span>
                   <span style={{ color: C.emerald }}>Regulated enterprise systems</span>
+                  <span style={{ color: C.subtle }}> &nbsp;·&nbsp; </span>
+                  <span style={{ color: C.gold }}>Cross-functional program delivery</span>
                 </p>
               </motion.div>
 
@@ -887,7 +890,7 @@ export default function App() {
                   The <span style={G}>memory layer</span> for intelligent work.
                 </h2>
                 <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.75, marginBottom: '20px', maxWidth: '480px' }}>
-                  Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. As founder & CEO, I lead a distributed team of 15+ across engineering, data science, and design, own product strategy and GTM, and personally designed 40+ screens end-to-end in Figma before scoping engineering.
+                  Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. As Product & Program Lead, I lead a distributed team of 15+ across engineering, data science, and design, own product strategy and GTM, and personally designed 40+ screens end-to-end in Figma before scoping engineering.
                 </p>
 
                 {/* MVP 01 / MVP 02 — interactive toggle, auto-rotates every 5s */}
@@ -1494,10 +1497,10 @@ export default function App() {
         <motion.div {...up(0)} style={{ maxWidth: '560px', margin: '0 auto' }}>
           <p style={{ fontSize: '0.625rem', fontWeight: 600, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>Let's talk</p>
           <h2 style={{ fontSize: 'clamp(2rem,5vw,3.25rem)', fontWeight: 800, letterSpacing: '-0.028em', lineHeight: 1.1, marginBottom: '14px' }}>
-            Looking for an AI PM<br/>who can <span style={G}>own it end-to-end</span>?
+            Looking for a Program/Product Leader<br/>who can <span style={G}>own it end-to-end</span>?
           </h2>
           <p style={{ fontSize: '1rem', color: C.muted, lineHeight: 1.7, marginBottom: '10px' }}>
-            I'm best suited for <strong style={{ color: C.text }}>Senior PM and Staff PM roles</strong> where AI/ML is core to the product: FinTech, MedTech, GovTech, or Enterprise SaaS.
+            I'm best suited for <strong style={{ color: C.text }}>Senior PM, Staff PM, and Program Manager roles</strong> where AI/ML is core to the product: FinTech, MedTech, GovTech, or Enterprise SaaS.
           </p>
           <p style={{ fontSize: '0.9375rem', color: C.subtle, lineHeight: 1.65, marginBottom: '32px' }}>
             I operate at both <span style={{ color: C.blue }}>0→1</span> (greenfield, discovery-first, fast validation) and <span style={{ color: C.emerald }}>1→10</span> (experimentation, cross-functional execution, data-driven scaling). Let's see if there's a fit.
@@ -1532,7 +1535,7 @@ export default function App() {
             Shubham<span style={G}>.</span>
           </span>
           <p style={{ fontSize: '0.6875rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            AI & Data Product Manager · Jersey City, NJ · © {new Date().getFullYear()}
+            Program & Product Leader · Jersey City, NJ · © {new Date().getFullYear()}
           </p>
         </div>
       </footer>

@@ -288,7 +288,7 @@ export const caseStudies = [
   {
     slug: 'locus',
     tag: 'AI · Organizational Memory',
-    company: 'Founder & CEO · AI PM Bootcamp',
+    company: 'Product & Program Lead · AI PM Bootcamp',
     period: '2026',
     title: 'Locus AI: The Memory Layer for Intelligent Work',
     hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. I lead a distributed team of 15+ building Locus AI, a persistent, permission-aware organizational memory layer for people and AI agents, personally designing 40+ screens end-to-end in Figma before scoping engineering.",

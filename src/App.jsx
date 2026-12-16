@@ -200,10 +200,10 @@ const projects = [
     id: 'heyfurnish',
     slug: null, index: '01', tag: 'AI · Home & Lifestyle',
     title: 'HeyFurnish',
-    company: 'Founder & Product Lead', period: '2025 – Present',
+    company: 'Product & Program Lead', period: '2025 – Present',
     heroValue: '90s', heroLabel: 'to full design package',
     hook: 'Most furniture-buying happens room-by-room, leaving homes visually unbalanced and budgets misallocated. I designed and shipped HeyFurnish to fix this: an AI platform that simultaneously optimizes budget across furniture, lighting, décor, and storage, generating three tiered design packages in 90 seconds. Web is live; mobile app is in AR/VR beta for real-scale room visualization before final launch.',
-    scope: 'Co-founder · Product ownership from zero: strategy, AI architecture, affiliate monetization, and mobile roadmap · Cross-room budget allocation engine.',
+    scope: 'Product & Program Lead · Product ownership from zero: strategy, AI architecture, affiliate monetization, and mobile roadmap · Cross-room budget allocation engine.',
     aiNote: 'Cross-room constraint-satisfaction engine that simultaneously allocates budget across all room elements rather than styling pieces in isolation.',
     metrics: [
       { value: '90s',   label: 'To first design package' },
@@ -462,7 +462,7 @@ const timeline = [
       'Shipped MVP 01 live across Slack, Gmail, and Notion with grounded retrieval and source citations, now in controlled adoption with 40+ users and B2B pilots in progress; MVP 02 (Memory Intelligence) in development',
       'Conducted 30+ customer conversations and personally designed 40+ high-fidelity screens end-to-end in Figma before scoping engineering',
     ]},
-  { type: 'work', period: '2025 – Present', role: 'Founder & Product Lead',
+  { type: 'work', period: '2025 – Present', role: 'Product & Program Lead',
     org: 'HeyFurnish', location: 'Remote', domain: 'AI · Home & Lifestyle', accent: '#0F766E', brand: 'heyfurnish',
     keyResult: { value: 'Live + Beta', label: 'Web launched · Mobile in AR/VR beta' },
     bullets: [
@@ -470,7 +470,7 @@ const timeline = [
       'Architected the cross-room budget allocation engine; chose affiliate-first monetization (free → $19/mo Pro → $49/mo Studio) targeting sub-30-day payback',
       'Running iterative AR/VR feedback loops with mobile beta users ahead of final release, with real-scale room visualization as the core differentiator vs. web-only competitors',
     ]},
-  { type: 'work', period: 'Oct 2025 – Present', role: 'Product Manager II',
+  { type: 'work', period: 'Oct 2025 – Present', role: 'Product & Program Manager II',
     org: 'Johnson & Johnson', location: 'New Jersey, United States', domain: 'MedTech · Enterprise AI', accent: '#7C3AED', brand: 'jnj',
     keyResult: { value: '$75M+', label: 'Product portfolio managed' },
     bullets: [
@@ -479,7 +479,7 @@ const timeline = [
       'Own JAIDA, an enterprise AI platform built on LLMs, RAG, and NLP, reclaiming 400+ analyst hours/month while cutting invoice extraction errors from 12% to <2% through enterprise AI guardrails',
       'Defined product vision, strategy, and OKRs for enterprise platforms including IRIS, improving supplier onboarding by 25% through customer discovery and data-driven prioritization',
     ]},
-  { type: 'work', period: 'May – Oct 2025', role: 'Product Manager, Government Compliance',
+  { type: 'work', period: 'May – Oct 2025', role: 'Product & Program Manager, Government Compliance',
     org: 'Deloitte Consulting', location: 'Jersey City, NJ', domain: 'GovTech · Compliance SaaS', accent: '#047857', brand: 'deloitte',
     keyResult: { value: '50+', label: 'Critical defects caught pre-launch' },
     bullets: [
@@ -487,7 +487,7 @@ const timeline = [
       'Applied AI text clustering to 1,200+ backlog items in a single session, separating high-signal from noise before sprint planning without tooling spend',
       'Rebuilt the QA-to-Engineering handoff: defined runbooks and escalation paths that cut decision latency without adding headcount',
     ]},
-  { type: 'work', period: 'Jan – Mar 2025', role: 'Product Manager, AML & Regulatory Compliance',
+  { type: 'work', period: 'Jan – Mar 2025', role: 'Product & Program Manager, AML & Regulatory Compliance',
     org: 'Cygnus Compliance (Bank of China)', location: 'New York, NY', domain: 'FinTech · Regulatory Reporting', accent: '#B45309', brand: 'cygnus',
     keyResult: { value: '$50M+', label: 'Transaction volume on day one' },
     bullets: [
@@ -495,7 +495,7 @@ const timeline = [
       'Translated PCI-DSS, AML/KYC, and ISO 20022 requirements into a phased delivery plan that reached production in 8 weeks from kickoff',
       'Used post-launch VoC data to identify the top escalation drivers and eliminate them within 2 sprint cycles, cutting ticket volume by 60%',
     ]},
-  { type: 'work', period: 'Mar – Dec 2024', role: 'Product Manager, Consumer Mobile App',
+  { type: 'work', period: 'Mar – Dec 2024', role: 'Product & Program Manager, Consumer Mobile App',
     org: 'Digital iTechnology', location: 'Austin, TX', domain: 'D2C · Consumer Mobile', accent: '#BE123C', brand: 'digitalitech',
     keyResult: { value: '75K', label: 'Installs from zero in 9 months' },
     bullets: [
@@ -503,7 +503,7 @@ const timeline = [
       'Built a behavioral segmentation framework (activation, high-churn, re-engagement cohorts) enabling targeted in-app and push campaigns at scale via Mixpanel',
       'Led GTM strategy and channel mix decisions, defining launch sequencing and KPIs that drove 40% DAU/MAU in Q1 post-launch',
     ]},
-  { type: 'work', period: 'Jun – Sep 2023', role: 'Associate PM, Digital Investment Platform',
+  { type: 'work', period: 'Jun – Sep 2023', role: 'Associate Product & Program Manager, Digital Investment Platform',
     org: 'Openlogix (K2 Partnering Solutions)', location: 'Bloomfield Hills, MI', domain: 'FinTech · WealthTech', accent: '#0369A1', brand: 'openlogix',
     keyResult: { value: '$2.5M', label: 'AUM secured at pilot launch' },
     bullets: [
@@ -776,7 +776,7 @@ export default function App() {
 
               {/* Bio */}
               <motion.p {...up(0.1)} style={{ fontSize: '0.9375rem', color: C.muted, maxWidth: '480px', marginBottom: '18px', lineHeight: 1.75 }}>
-                I ship AI-native products in regulated domains, build 0→1 bets that find product-market fit, and orchestrate multi-initiative programs across cross-functional, global teams. From founding Locus AI and HeyFurnish from scratch to leading a $75M+ AI portfolio at J&J, I lead with discovery, move fast with data, and own outcomes end-to-end.
+                I ship AI-native products in regulated domains, build 0→1 bets that find product-market fit, and orchestrate multi-initiative programs across cross-functional, global teams. From building Locus AI and HeyFurnish from scratch to leading a $75M+ AI portfolio at J&J, I lead with discovery, move fast with data, and own outcomes end-to-end.
               </motion.p>
 
               {/* Where I'm best leveraged */}

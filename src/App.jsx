@@ -503,7 +503,7 @@ const timeline = [
       'Built a behavioral segmentation framework (activation, high-churn, re-engagement cohorts) enabling targeted in-app and push campaigns at scale via Mixpanel',
       'Led GTM strategy and channel mix decisions, defining launch sequencing and KPIs that drove 40% DAU/MAU in Q1 post-launch',
     ]},
-  { type: 'work', period: 'Jun – Sep 2023', role: 'Associate Product & Program Manager, Digital Investment Platform',
+  { type: 'work', period: 'Jun – Sep 2023', role: 'Summer Intern, Digital Investment Platform',
     org: 'Openlogix (K2 Partnering Solutions)', location: 'Bloomfield Hills, MI', domain: 'FinTech · WealthTech', accent: '#0369A1', brand: 'openlogix',
     keyResult: { value: '$2.5M', label: 'AUM secured at pilot launch' },
     bullets: [
@@ -512,7 +512,7 @@ const timeline = [
     ]},
   { type: 'edu', period: 'Jan 2022 – Dec 2023', role: 'M.S. Information Technology Management',
     org: 'Oakland University', location: 'Michigan, USA', domain: 'Graduate Studies', brand: 'oakland', bullets: [] },
-  { type: 'work', period: 'Jan 2018 – Nov 2020', role: 'Business Analyst, FinTech & Retail Banking',
+  { type: 'work', period: 'Jan 2018 – Nov 2021', role: 'SDE / Product & Program Roles',
     org: 'Worldsoft Technologies', location: 'Bhopal, India', domain: 'FinTech · Retail Banking', accent: '#4F46E5', brand: 'worldsoft',
     keyResult: { value: '31%', label: 'Account activation lift across 30K+ users' },
     bullets: [

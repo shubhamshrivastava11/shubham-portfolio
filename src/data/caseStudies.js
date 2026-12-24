@@ -348,7 +348,7 @@ export const caseStudies = [
         {
           num: '03',
           title: 'Designed 40+ screens in Figma, then shipped MVP 01',
-          body: 'Designed the full product surface, marketing site, onboarding, Memory Explorer, Team Pulse, and Loci, before scoping engineering. MVP 01 is now live across Slack, Gmail, and Notion, running in controlled early-access pilots with 25 users answering: what is relevant, and where did it come from?',
+          body: 'Designed the full product surface, marketing site, onboarding, Memory Explorer, Team Pulse, and Loci, before scoping engineering. MVP 01 is now live across Slack, Gmail, and Notion, in controlled adoption with 40+ users answering: what is relevant, and where did it come from?',
         },
         {
           num: '04',

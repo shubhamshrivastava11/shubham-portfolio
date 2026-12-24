@@ -755,7 +755,7 @@ export default function App() {
 
               {/* Title */}
               <motion.p {...up(0.07)} style={{ fontSize: 'clamp(1rem,2vw,1.25rem)', fontWeight: 600, letterSpacing: '-0.01em', marginBottom: '16px' }}>
-                <span style={G}>Program & Product Leader</span>
+                <span style={G}>Product & Program Leader</span>
                 <span style={{ color: C.subtle }}> · Enterprise & Consumer</span>
               </motion.p>
 
@@ -1497,7 +1497,7 @@ export default function App() {
         <motion.div {...up(0)} style={{ maxWidth: '560px', margin: '0 auto' }}>
           <p style={{ fontSize: '0.625rem', fontWeight: 600, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>Let's talk</p>
           <h2 style={{ fontSize: 'clamp(2rem,5vw,3.25rem)', fontWeight: 800, letterSpacing: '-0.028em', lineHeight: 1.1, marginBottom: '14px' }}>
-            Looking for a Program/Product Leader<br/>who can <span style={G}>own it end-to-end</span>?
+            Looking for a Product/Program Leader<br/>who can <span style={G}>own it end-to-end</span>?
           </h2>
           <p style={{ fontSize: '1rem', color: C.muted, lineHeight: 1.7, marginBottom: '10px' }}>
             I'm best suited for <strong style={{ color: C.text }}>Senior PM, Staff PM, and Program Manager roles</strong> where AI/ML is core to the product: FinTech, MedTech, GovTech, or Enterprise SaaS.
@@ -1535,7 +1535,7 @@ export default function App() {
             Shubham<span style={G}>.</span>
           </span>
           <p style={{ fontSize: '0.6875rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Program & Product Leader · Jersey City, NJ · © {new Date().getFullYear()}
+            Product & Program Leader · Jersey City, NJ · © {new Date().getFullYear()}
           </p>
         </div>
       </footer>

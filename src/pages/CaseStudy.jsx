@@ -100,8 +100,9 @@ export default function CaseStudy() {
   const hasArchitecture = Boolean(cs.architecture);
   const hasModelEval = Boolean(cs.modelEval);
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
+  const hasScalability = Boolean(cs.scalability);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
-  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
+  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasScalability && 'scalability', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -329,6 +330,23 @@ export default function CaseStudy() {
                   );
                 })}
               </div>
+            </div>
+          </motion.section>
+        )}
+
+        {/* Scalability */}
+        {hasScalability && (
+          <motion.section {...up(0.107)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.scalability} label="Scalability"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.scalability.heading}</h2>
+            <div className="grid md:grid-cols-3 gap-3">
+              {cs.scalability.stages.map((s, i) => (
+                <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>{s.label}</p>
+                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '6px' }}>{s.title}</p>
+                  <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.65 }}>{s.desc}</p>
+                </div>
+              ))}
             </div>
           </motion.section>
         )}

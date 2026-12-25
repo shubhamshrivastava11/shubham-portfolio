@@ -417,6 +417,14 @@ export const caseStudies = [
         desc: 'Expand from high-context Product, Engineering, and Ops teams to an organization-wide memory layer, distributed through product interfaces, APIs, and agent-access patterns like MCP, serving both people and AI agents.',
       },
     ],
+    scalability: {
+      heading: 'Scaling connectors, not rebuilding the core',
+      stages: [
+        { label: 'Now', title: '20+ connectors on one pattern', desc: 'Every source (Slack, Gmail, Notion today) connects the same way: a read-only OAuth listener. Adding a source is additive, not a re-architecture.' },
+        { label: 'Near-term', title: 'The real bottleneck is memory, not ingestion', desc: 'MVP 02 (Memory Intelligence) exists because the harder scaling problem isn\'t connecting more sources, it\'s tracking freshness, supersession, and conflict as the memory corpus grows.' },
+        { label: 'Long-term', title: 'From team tool to memory infrastructure', desc: 'The roadmap\'s Vision stage: expand from high-context Product, Engineering, and Ops teams to an organization-wide memory layer, distributed through product interfaces, APIs, and agent-access patterns like MCP, serving both people and AI agents.' },
+      ],
+    },
     galleryIntro: 'A sample of the 40+ screens I designed end-to-end in Figma during the MVP 01 design phase, from first-touch marketing to the core product surface.',
     gallery: [
       { src: '/locus/locus-landing-hero.png', alt: 'Locus AI landing page', title: 'Landing page', caption: 'An earlier hero design, from before the product repositioned around the memory-layer thesis: value prop paired with a live dashboard preview.' },

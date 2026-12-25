@@ -367,6 +367,17 @@ export const caseStudies = [
         },
       ],
     },
+    architecture: {
+      heading: "How it's built: read-only ingestion, grounded memory, cited answers",
+      intro: 'Four layers, in production today, plus a fifth now in development:',
+      layers: [
+        { key: 'sources', title: 'Sources', brands: ['slack', 'gmail', 'notion'], desc: 'Read-only OAuth listeners into Slack, Gmail & Notion. No exports, no manual logging, no new workflow for the team to adopt.' },
+        { key: 'memory', title: 'Memory Engine', brands: ['claude', 'fastapi'], desc: 'RAG retrieval over organizational context, orchestrated via the Claude API, MCP, and FastAPI.' },
+        { key: 'trust', title: 'Trust Layer', desc: 'Memory → Citation → View Original: every answer carries a path back to its original Slack, Gmail, or Notion source for verification.' },
+        { key: 'surface', title: 'Product Surface', desc: 'Loci (the conversational assistant), Memory Explorer, and Team Pulse — kept deliberately separate from the memory engine underneath so the interface can change without touching how context is captured and grounded.' },
+      ],
+      mvp02Layer: { title: 'MVP 02 · Memory Intelligence', status: 'In development', desc: 'Canonical Memory Objects feed back into the Memory Engine to track freshness, supersession, conflict detection, and provenance as context changes over time.' },
+    },
     built: {
       heading: 'What\'s live in MVP 01',
       items: [

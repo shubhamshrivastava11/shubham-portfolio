@@ -3,6 +3,7 @@ import { useParams, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { caseStudies } from '../data/caseStudies';
+import { Brand } from '../components/Brand';
 
 const C = {
   bg:     '#FFFFFF',
@@ -29,6 +30,44 @@ const ROADMAP_STATUS = {
   active:  { label: 'In Development',  color: '#7C3AED' },
   planned: { label: 'Planned',         color: '#6B6775' },
 };
+
+/* Layered-stack diagram for the AI Architecture section — distinct from the
+   homepage's horizontal LocusFlowDiagram (a sequence), this is a stack of
+   labeled layers connected top to bottom, appropriate for "architecture." */
+function ArchitectureDiagram({ layers, mvp02Layer, accent }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      {layers.map((l, i) => (
+        <div key={l.key}>
+          <div style={{ padding: '16px 18px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${accent}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+              {l.brands && (
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  {l.brands.map(b => <Brand key={b} id={b} size={18} radius={5}/>)}
+                </div>
+              )}
+              <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text }}>{l.title}</p>
+            </div>
+            <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{l.desc}</p>
+          </div>
+          {i < layers.length - 1 && <div style={{ width: '0px', height: '16px', margin: '0 auto', borderLeft: `2px solid ${C.border}` }}/>}
+        </div>
+      ))}
+      {mvp02Layer && (
+        <>
+          <div style={{ width: '0px', height: '16px', margin: '0 auto', borderLeft: `2px dashed ${C.border}` }}/>
+          <div style={{ padding: '16px 18px', borderRadius: '14px', background: `${accent}08`, border: `1px dashed ${accent}55` }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', flexWrap: 'wrap', gap: '8px' }}>
+              <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{mvp02Layer.title}</p>
+              <span style={{ fontSize: '0.625rem', fontWeight: 700, color: accent, background: `${accent}14`, border: `1px solid ${accent}30`, borderRadius: '980px', padding: '2px 9px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{mvp02Layer.status}</span>
+            </div>
+            <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{mvp02Layer.desc}</p>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function CaseStudy() {
   const { slug } = useParams();
@@ -58,9 +97,10 @@ export default function CaseStudy() {
   const accent = cs.accentColor;
   const hasAiHypothesis = Boolean(cs.aiHypothesis);
   const hasVoc = Boolean(cs.voc);
+  const hasArchitecture = Boolean(cs.architecture);
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
-  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', 'built', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
+  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -202,6 +242,16 @@ export default function CaseStudy() {
             ))}
           </div>
         </motion.section>
+
+        {/* AI Architecture */}
+        {hasArchitecture && (
+          <motion.section {...up(0.09)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.architecture} label="AI Architecture"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '12px' }}>{cs.architecture.heading}</h2>
+            <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78, marginBottom: '20px' }}>{cs.architecture.intro}</p>
+            <ArchitectureDiagram layers={cs.architecture.layers} mvp02Layer={cs.architecture.mvp02Layer} accent={accent}/>
+          </motion.section>
+        )}
 
         {/* What I Built */}
         <motion.section {...up(0.1)} style={{ marginBottom: '48px' }}>

@@ -388,6 +388,17 @@ export const caseStudies = [
         { label: 'Grounded retrieval & trust flow', desc: 'Every answer is supported by source evidence: Memory → Citation → View Original carries a user from a retrieved answer straight back to the original Slack, Gmail, or Notion source for verification.' },
       ],
     },
+    modelEval: {
+      heading: 'Evaluation by construction, not by benchmark',
+      body: [
+        'Locus AI\'s evaluation strategy is structural rather than score-based: every answer must resolve to a citation back to its original source. That makes correctness user-verifiable per answer, in real time, rather than inferred from an aggregate offline accuracy number that can look good on a benchmark and still be wrong on a specific question.',
+        'MVP 02 extends the same principle one level deeper: instead of only checking whether a given retrieval was relevant, Canonical Memory Objects evaluate whether the memory itself is still current, flagging supersession and conflict as organizational context changes.',
+      ],
+      contrasts: [
+        { before: 'Opaque accuracy score', after: 'Per-answer, user-verifiable grounding' },
+        { before: 'One-time offline eval', after: 'Continuous conflict & provenance detection (MVP 02)' },
+      ],
+    },
     roadmap: [
       {
         stage: 'Foundation', title: 'Problem validated, product designed', period: '2026 H1', status: 'done',

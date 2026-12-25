@@ -98,9 +98,10 @@ export default function CaseStudy() {
   const hasAiHypothesis = Boolean(cs.aiHypothesis);
   const hasVoc = Boolean(cs.voc);
   const hasArchitecture = Boolean(cs.architecture);
+  const hasModelEval = Boolean(cs.modelEval);
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
-  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
+  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -269,6 +270,26 @@ export default function CaseStudy() {
             ))}
           </div>
         </motion.section>
+
+        {/* Model Evaluation */}
+        {hasModelEval && (
+          <motion.section {...up(0.102)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.modelEval} label="Model Evaluation"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '16px' }}>{cs.modelEval.heading}</h2>
+            {cs.modelEval.body.map((p, i) => (
+              <p key={i} style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78, marginBottom: '16px' }}>{p}</p>
+            ))}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '8px' }}>
+              {cs.modelEval.contrasts.map((c, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <span style={{ fontSize: '0.9375rem', color: C.subtle, textDecoration: 'line-through' }}>{c.before}</span>
+                  <span style={{ fontSize: '0.75rem', color: C.subtle }}>→</span>
+                  <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{c.after}</span>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* Roadmap — scroll-triggered, staggered timeline */}
         {hasRoadmap && (

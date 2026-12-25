@@ -56,10 +56,11 @@ export default function CaseStudy() {
   }
 
   const accent = cs.accentColor;
+  const hasAiHypothesis = Boolean(cs.aiHypothesis);
   const hasVoc = Boolean(cs.voc);
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
-  const order = ['problem', hasVoc && 'voc', 'approach', 'built', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
+  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', 'built', hasRoadmap && 'roadmap', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -107,6 +108,22 @@ export default function CaseStudy() {
             <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72, fontStyle: 'italic' }}>{cs.problem.callout}</p>
           </div>
         </motion.section>
+
+        {/* AI Hypothesis */}
+        {hasAiHypothesis && (
+          <motion.section {...up(0.055)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.aiHypothesis} label="AI Hypothesis"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '16px' }}>{cs.aiHypothesis.heading}</h2>
+            <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78, marginBottom: '16px' }}>{cs.aiHypothesis.intro}</p>
+            {cs.aiHypothesis.body.map((p, i) => (
+              <p key={i} style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78, marginBottom: '16px' }}>{p}</p>
+            ))}
+            <div style={{ marginTop: '4px', padding: '18px 22px', borderRadius: '14px', background: `${accent}08`, borderLeft: `3px solid ${accent}` }}>
+              <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72, fontStyle: 'italic' }}>{cs.aiHypothesis.callout}</p>
+            </div>
+            <p style={{ fontSize: '0.8125rem', color: C.subtle, marginTop: '14px' }}>{cs.aiHypothesis.evidence}</p>
+          </motion.section>
+        )}
 
         {/* Voice of Customer */}
         {hasVoc && (

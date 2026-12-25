@@ -307,6 +307,16 @@ export const caseStudies = [
       ],
       callout: 'Across 30+ customer conversations and a structured 25-interview VoC study, the pattern held everywhere: people don\'t lack information, they lack a persistent, trustworthy record of how that information evolved.',
     },
+    aiHypothesis: {
+      heading: 'The bet: trust and continuity, not retrieval, is the bottleneck',
+      intro: 'Enterprise Search asks "Where is the information?" Traditional RAG asks "What information is relevant?" Neither asks the question that actually matters once a team has used the same tools for years: is this still true, and can I verify it?',
+      body: [
+        'Locus AI\'s MVP 01 moves the question one step further: "What is relevant, and where did it come from?" MVP 02 goes further still: "What changed, what is current, why, and what evidence supports it?" That progression is the actual product bet, not a tagline: the hypothesis is that the dollar of value in enterprise AI sits in grounded, citable, decay-aware memory, not in another retrieval layer bolted onto existing search.',
+        'It\'s why the product is built around a Memory → Citation → View Original trust flow rather than a confidence score, and why MVP 02 is Canonical Memory Objects (tracking freshness, supersession, and conflict) instead of a bigger retrieval index.',
+      ],
+      callout: 'Hypothesis: the hard problem in enterprise AI isn\'t finding information, it\'s knowing whether the information you found is still true. Solve for trust and continuity, and retrieval becomes the easy part.',
+      evidence: 'Tested against 30+ customer conversations and a structured 25-interview VoC study, not assumed.',
+    },
     voc: {
       heading: '25 structured interviews, 4 hypotheses scored',
       intro: "Before designing a single screen, I ran structured VoC interviews (25 completed against a target of 22) with PMs, engineers, and designers across enterprise, startup, and consultancy teams, scored on pain intensity, workaround quality, and willingness to pay against four specific hypotheses. This early research, focused on how teams lose track of decisions, was the seed that grew into Locus AI's broader organizational-memory thesis: 30+ follow-on customer conversations confirmed the same root cause shows up well beyond decisions alone.",

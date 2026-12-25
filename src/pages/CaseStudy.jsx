@@ -102,7 +102,8 @@ export default function CaseStudy() {
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
   const hasScalability = Boolean(cs.scalability);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
-  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasScalability && 'scalability', hasGallery && 'gallery', 'results', 'learnings'].filter(Boolean);
+  const hasGtm = Boolean(cs.gtm);
+  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasScalability && 'scalability', hasGallery && 'gallery', hasGtm && 'gtm', 'results', 'learnings'].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -366,6 +367,30 @@ export default function CaseStudy() {
                     <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, marginBottom: '2px' }}>{g.title}</p>
                     <p style={{ fontSize: '0.8125rem', color: C.subtle, lineHeight: 1.55 }}>{g.caption}</p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* GTM Strategy */}
+        {hasGtm && (
+          <motion.section {...up(0.115)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.gtm} label="GTM Strategy"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.gtm.heading}</h2>
+            <div className="grid md:grid-cols-2 gap-3">
+              {[cs.gtm.now, cs.gtm.next].map((col, ci) => (
+                <div key={ci} style={{ padding: '20px 22px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>{col.label}</p>
+                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '10px' }}>{col.title}</p>
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {col.items.map((it, j) => (
+                      <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>
+                        <span style={{ color: accent, fontWeight: 700, flexShrink: 0, marginTop: '1px' }}>→</span>
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>

@@ -435,6 +435,25 @@ export const caseStudies = [
       { src: '/locus/locus-decision-log.png', alt: 'Locus AI decision log table', title: 'Early decision log', caption: 'An early design iteration for structured memory browsing, since evolved into Memory Explorer.' },
       { src: '/locus/locus-pulse.png', alt: 'Locus AI weekly Pulse digest', title: 'Team Pulse', caption: 'The digest surfacing organizational context and activity that shipped live in MVP 01.' },
     ],
+    gtm: {
+      heading: 'Adoption as the product decision',
+      now: {
+        label: 'Now',
+        title: 'Pilot-led, friction-first adoption',
+        items: [
+          'The zero-workflow-change, read-only integration model is the GTM strategy, not just an engineering choice: teams adopt Locus without changing how they already work, which is what makes day-one value possible.',
+          'Current motion: 40+ users in controlled adoption, B2B pilots in progress.',
+          'Implied ICP from who was actually in the room during validation: high-context Product, Engineering, and Ops teams at companies including Snowflake, Figma, Plaid, Cisco, and Ford.',
+        ],
+      },
+      next: {
+        label: 'Next',
+        title: 'Platform distribution',
+        items: [
+          'Same Vision-stage plan as the roadmap: expand beyond direct pilots via product interfaces, APIs, and agent-access patterns like MCP, so Locus can serve both people and AI agents, not just a dashboard.',
+        ],
+      },
+    },
     results: {
       heading: 'Where the product stands',
       items: [

@@ -403,9 +403,9 @@ export const caseStudies = [
       heading: "How it's built: read-only ingestion, grounded memory, cited answers",
       intro: 'Four layers, in pilot today, plus a fifth now in development:',
       layers: [
-        { key: 'sources', title: 'Sources', brands: ['slack', 'gmail', 'notion'], desc: 'Read-only OAuth listeners into Slack, Gmail & Notion. No exports, no manual logging, no new workflow for the team to adopt.' },
+        { key: 'sources', title: 'Sources', brands: ['slack', 'gmail', 'msteams', 'discord', 'notion', 'confluence', 'jira', 'clickup', 'monday', 'github'], desc: 'Read-only OAuth listeners into ten workplace connectors in pilot: Slack, Gmail, Microsoft Teams, Discord, Notion, Confluence, Jira, ClickUp, Monday, and GitHub. No exports, no manual logging, no new workflow for the team to adopt.' },
         { key: 'memory', title: 'Memory Engine', brands: ['claude', 'fastapi'], desc: 'RAG retrieval over organizational context, orchestrated via the Claude API, MCP, and FastAPI.' },
-        { key: 'trust', title: 'Trust Layer', desc: 'Memory → Citation → View Original: every answer carries a path back to its original Slack, Gmail, or Notion source for verification.' },
+        { key: 'trust', title: 'Trust Layer', desc: 'Memory → Citation → View Original: every answer carries a path back to its original source, across any connected workplace tool, for verification.' },
         { key: 'surface', title: 'Product Surface', desc: 'Loci (the conversational assistant), Memory Explorer, and Team Pulse — kept deliberately separate from the memory engine underneath so the interface can change without touching how context is captured and grounded.' },
       ],
       mvp02Layer: { title: 'MVP 02 · Memory Intelligence', status: 'In development', desc: 'Canonical Memory Objects feed back into the Memory Engine to track freshness, supersession, conflict detection, and provenance as context changes over time.' },
@@ -425,7 +425,7 @@ export const caseStudies = [
     gallery: [
       { src: '/locus/locus-landing-hero.png', alt: 'Locus AI landing page', title: 'Landing page', caption: 'An earlier hero design, from before the product repositioned around the memory-layer thesis: value prop paired with a live dashboard preview.' },
       { src: '/locus/locus-welcome.png', alt: 'Locus AI welcome and sign-in screen', title: 'Welcome / sign-in', caption: 'Google OAuth sign-in, the lowest-friction entry point for a tool that needs to feel trustworthy on day one.' },
-      { src: '/locus/locus-onboarding.png', alt: 'Locus AI onboarding flow', title: 'Guided onboarding', caption: 'Step 1 of 3: connect Slack, Gmail, and Notion as read-only sources. No exports, no copy-paste, no new workflows.' },
+      { src: '/locus/locus-onboarding.png', alt: 'Locus AI onboarding flow', title: 'Guided onboarding', caption: 'An earlier design, from when the connector list was Slack, Gmail, and Notion only. Step 1 of 3: connect workplace sources as read-only. No exports, no copy-paste, no new workflows.' },
       { src: '/locus/locus-dashboard.png', alt: 'Locus AI dashboard', title: 'Dashboard', caption: 'The daily home screen: organizational context at a glance, plus natural-language search across everything captured.' },
       { src: '/locus/locus-search-results.png', alt: 'Locus AI search results', title: 'Search results', caption: 'Every answer links back to its original Slack thread or Notion doc, part of the Memory → Citation → View Original trust flow.' },
       { src: '/locus/locus-decision-log.png', alt: 'Locus AI decision log table', title: 'Early decision log', caption: 'An early design iteration for structured memory browsing, since evolved into Memory Explorer.' },

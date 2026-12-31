@@ -440,6 +440,55 @@ export const caseStudies = [
         { key: 'surface', title: 'Product Surface', desc: 'Loci (the conversational assistant), Memory Explorer, and Team Pulse — kept deliberately separate from the memory engine underneath so the interface can change without touching how context is captured and grounded.' },
       ],
       mvp02Layer: { title: 'MVP 02 · Memory Intelligence', status: 'In development', desc: 'Canonical Memory Objects feed back into the Memory Engine to track freshness, supersession, conflict detection, and provenance as context changes over time.' },
+      lld: {
+        layers: [
+          {
+            key: 'sources', title: 'Sources', mode: 'group',
+            nodes: [
+              { label: 'Slack', brand: 'slack', desc: 'Read-only OAuth listener' },
+              { label: 'Gmail', brand: 'gmail', desc: 'Read-only OAuth listener' },
+              { label: 'Microsoft Teams', brand: 'msteams', desc: 'Read-only OAuth listener' },
+              { label: 'Discord', brand: 'discord', desc: 'Read-only OAuth listener' },
+              { label: 'Notion', brand: 'notion', desc: 'Read-only OAuth listener' },
+              { label: 'Confluence', brand: 'confluence', desc: 'Read-only OAuth listener' },
+              { label: 'Jira', brand: 'jira', desc: 'Read-only OAuth listener' },
+              { label: 'ClickUp', brand: 'clickup', desc: 'Read-only OAuth listener' },
+              { label: 'Monday', brand: 'monday', desc: 'Read-only OAuth listener' },
+              { label: 'GitHub', brand: 'github', desc: 'Read-only OAuth listener' },
+            ],
+          },
+          {
+            key: 'memory', title: 'Memory Engine', mode: 'group',
+            nodes: [
+              { label: 'Retrieval (RAG)', desc: 'Retrieval over organizational context' },
+              { label: 'Claude API', brand: 'claude', desc: 'Reasoning & generation' },
+              { label: 'MCP', desc: 'Model Context Protocol' },
+              { label: 'FastAPI', brand: 'fastapi', desc: 'Backend orchestration' },
+            ],
+          },
+          {
+            key: 'trust', title: 'Trust Layer', mode: 'sequence',
+            nodes: [
+              { label: 'Memory', desc: 'Grounded answer drafted from retrieved context' },
+              { label: 'Citation', desc: 'Source citation attached to the answer' },
+              { label: 'View Original', desc: 'Link-through to the original source' },
+            ],
+          },
+          {
+            key: 'surface', title: 'Product Surface', mode: 'group',
+            nodes: [
+              { label: 'Loci', desc: 'Conversational assistant' },
+              { label: 'Memory Explorer', desc: 'Structured memory browsing' },
+              { label: 'Team Pulse', desc: 'Synthesized organizational digest' },
+            ],
+          },
+        ],
+        mvp02: {
+          title: 'MVP 02 · Memory Intelligence', status: 'In development',
+          centerLabel: 'Canonical Memory Objects',
+          tags: ['Freshness', 'Supersession', 'Conflict detection', 'Provenance'],
+        },
+      },
     },
     modelEval: {
       heading: 'Evaluation by construction, not by benchmark',

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { caseStudies } from '../data/caseStudies';
 import { Brand, BRANDS } from '../components/Brand';
@@ -161,10 +161,79 @@ function ArchitectureDiagram({ layers, mvp02Layer, accent }) {
   );
 }
 
+/* Low-level decomposition of the same architecture: every layer's internal
+   components, each with its own one-line description. 'group' mode lists
+   sub-components with no stated order (wrapped pills); 'sequence' mode
+   connects them with arrows where the source copy states an explicit order
+   (the Trust Layer's Memory -> Citation -> View Original). No node here
+   states anything not already published elsewhere in this case study. */
+function ArchitectureDiagramLLD({ layers, mvp02, accent }) {
+  const reduceMotion = useReducedMotion();
+  const node = (n) => (
+    <div key={n.label} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 12px', borderRadius: '10px', background: C.bg, border: `1px solid ${C.border}`, minWidth: '140px' }}>
+      {n.brand && <Brand id={n.brand} size={14} radius={4}/>}
+      <div style={{ minWidth: 0 }}>
+        <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: C.text, lineHeight: 1.3 }}>{n.label}</p>
+        <p style={{ fontSize: '0.75rem', color: C.muted, lineHeight: 1.4, marginTop: '2px' }}>{n.desc}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      {layers.map((l, i) => (
+        <div key={l.key}>
+          <div style={{ padding: '16px 18px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${accent}` }}>
+            <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, marginBottom: '10px' }}>{l.title}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '8px' }}>
+              {l.nodes.map((n, j) => (
+                <div key={n.label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  {node(n)}
+                  {l.mode === 'sequence' && j < l.nodes.length - 1 && <ChevronRight size={14} style={{ color: accent, flexShrink: 0 }}/>}
+                </div>
+              ))}
+            </div>
+          </div>
+          {i < layers.length - 1 && <FlowConnector color={accent} reduceMotion={reduceMotion} dotCount={1}/>}
+        </div>
+      ))}
+      {mvp02 && (
+        <div style={{ marginTop: '22px' }}>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', overflow: 'hidden' }}>
+            <div style={{ flex: 1, height: '2px', backgroundImage: `linear-gradient(90deg, ${accent} 50%, transparent 50%)`, backgroundSize: '10px 2px' }}/>
+            <span style={{ fontSize: '0.625rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>feeds back into the Memory Engine</span>
+            <div style={{ flex: 1, height: '2px', backgroundImage: `linear-gradient(90deg, ${accent} 50%, transparent 50%)`, backgroundSize: '10px 2px' }}/>
+            {!reduceMotion && (
+              <motion.span
+                initial={{ left: '0%' }} animate={{ left: '100%' }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                style={{ position: 'absolute', top: '50%', width: '9px', height: '9px', marginTop: '-4.5px', marginLeft: '-4.5px', borderRadius: '50%', background: accent, boxShadow: `0 0 8px ${accent}` }}
+              />
+            )}
+          </div>
+          <div style={{ padding: '16px 18px', borderRadius: '14px', background: `${accent}08`, border: `1px dashed ${accent}55` }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', flexWrap: 'wrap', gap: '8px' }}>
+              <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{mvp02.title}</p>
+              <span style={{ fontSize: '0.625rem', fontWeight: 700, color: accent, background: `${accent}14`, border: `1px solid ${accent}30`, borderRadius: '980px', padding: '2px 9px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{mvp02.status}</span>
+            </div>
+            <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, marginBottom: '8px' }}>{mvp02.centerLabel}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {mvp02.tags.map(t => (
+                <span key={t} style={{ fontSize: '0.75rem', fontWeight: 600, color: accent, background: `${accent}12`, border: `1px solid ${accent}30`, borderRadius: '980px', padding: '4px 11px' }}>{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function CaseStudy() {
   const { slug } = useParams();
   const { hash } = useLocation();
   const cs = caseStudies.find(c => c.slug === slug);
+  const [archView, setArchView] = useState('hld');
 
   // React Router doesn't auto-scroll to a #hash on client-side route changes
   // (only the browser's native full-page-load behavior does that), so links
@@ -194,6 +263,7 @@ export default function CaseStudy() {
   const hasVoc = Boolean(cs.voc);
   const hasPrioritization = Boolean(cs.prioritization);
   const hasArchitecture = Boolean(cs.architecture);
+  const hasLld = Boolean(cs.architecture && cs.architecture.lld);
   const hasBuilt = Boolean(cs.built);
   const hasModelEval = Boolean(cs.modelEval);
   const hasSuccessMetrics = Boolean(cs.successMetrics && cs.successMetrics.length);
@@ -440,7 +510,39 @@ export default function CaseStudy() {
             <SLabel accent={accent} num={num.architecture} label="AI Architecture"/>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '12px' }}>{cs.architecture.heading}</h2>
             <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78, marginBottom: '20px' }}>{cs.architecture.intro}</p>
-            <ArchitectureDiagram layers={cs.architecture.layers} mvp02Layer={cs.architecture.mvp02Layer} accent={accent}/>
+
+            {hasLld && (
+              <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+                {[['hld', 'HLD'], ['lld', 'LLD']].map(([key, label]) => {
+                  const active = archView === key;
+                  return (
+                    <button key={key} type="button" onClick={() => setArchView(key)} aria-pressed={active}
+                      style={{
+                        fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
+                        padding: '7px 16px', borderRadius: '980px', cursor: 'pointer',
+                        border: `1px solid ${active ? accent : C.border}`,
+                        color: active ? '#fff' : C.muted,
+                        background: active ? GRAD : 'transparent',
+                        transition: 'background 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+                      }}>
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <AnimatePresence mode="wait">
+              {archView === 'hld' || !hasLld ? (
+                <motion.div key="hld" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <ArchitectureDiagram layers={cs.architecture.layers} mvp02Layer={cs.architecture.mvp02Layer} accent={accent}/>
+                </motion.div>
+              ) : (
+                <motion.div key="lld" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <ArchitectureDiagramLLD layers={cs.architecture.lld.layers} mvp02={cs.architecture.lld.mvp02} accent={accent}/>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.section>
         )}
 

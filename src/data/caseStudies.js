@@ -5,20 +5,19 @@ export const caseStudies = [
     company: 'Johnson & Johnson',
     period: 'Oct 2025 – Present',
     title: 'AI Invoice Pipeline & Cloud Migration',
-    hook: 'Turned a fragile SAP legacy system into JAIDA, a $2.4M-saving AI platform, in under a year.',
+    hook: 'Turned a fragile SAP legacy system into a $2.4M-saving AI platform, in under a year.',
     accentColor: '#7C3AED',
     metrics: [
       { value: '$2.4M', label: 'Annual savings' },
-      { value: '38%', label: 'Faster AP cycle' },
       { value: '400+', label: 'Analyst hrs freed/mo' },
-      { value: '5', label: 'Global regions' },
+      { value: '4', label: 'Global regions' },
     ],
     problem: {
-      heading: 'A legacy SAP system holding 5 global finance teams hostage',
+      heading: 'A legacy SAP system holding 4 global finance teams hostage',
       body: [
-        'This pipeline is one of 6 enterprise AI and digital transformation initiatives I lead as part of a $75M+ product portfolio spanning Global Technology Solutions (GTS) and Global Financial Services (GFS) across North America, LATAM, EMEA, and APAC.',
-        'J&J\'s Accounts Payable team was running invoice processing on a monolithic SAP system that hadn\'t been modernised in over a decade. Across 5 global regions, analysts were manually keying in invoice data, cross-checking PDFs, and chasing approvals over email, a process so fragile that a single point of failure could halt payment runs for an entire region.',
-        'The cost wasn\'t just the $2.4M in wasted analyst time. It was the downstream compliance risk: wrong invoice data meant wrong GL entries, which meant audit findings. Finance leadership had flagged it as a top-3 operational risk two years running, but prior attempts to fix it had died in architecture debates.',
+        'This pipeline is part of a $75M+ enterprise AI and digital transformation portfolio I lead across North America, South America, EMEA, and Asia Pacific.',
+        'J&J\'s Accounts Payable team was running invoice processing on a monolithic SAP system that hadn\'t been modernised in over a decade. Across all four regions, analysts were manually keying in invoice data, cross-checking PDFs, and chasing approvals over email, a process so fragile that a single point of failure could halt payment runs for an entire region.',
+        'The cost wasn\'t just inefficiency. It was downstream compliance risk: wrong invoice data meant wrong GL entries, which meant audit findings. Finance leadership had flagged it as a top-3 operational risk two years running, but prior attempts to fix it had died in architecture debates.',
       ],
       callout: 'Manual data entry error rate was running at 12%: every 1-in-8 invoices had a field that needed correction before it could be approved.',
     },
@@ -27,8 +26,8 @@ export const caseStudies = [
       steps: [
         {
           num: '01',
-          title: 'Structured discovery across 5 regions',
-          body: 'Ran 30+ user interviews with AP analysts, controllers, and compliance leads across the US, EU, LATAM, APAC, and EMEA regions. Mapped the full invoice lifecycle end-to-end and identified 11 distinct failure modes, from OCR errors on scanned PDFs to timezone-driven SLA misses.',
+          title: 'Structured discovery across 4 regions',
+          body: 'Ran user interviews with AP analysts, controllers, and compliance leads across North America, South America, EMEA, and Asia Pacific. Mapped the full invoice lifecycle end-to-end and identified 11 distinct failure modes, from OCR errors on scanned PDFs to timezone-driven SLA misses.',
         },
         {
           num: '02',
@@ -43,16 +42,16 @@ export const caseStudies = [
         {
           num: '04',
           title: 'Phased AWS migration across regions',
-          body: 'Sequenced the migration starting with the smallest region (APAC) as a canary. Defined rollback criteria, trained regional champions, and ran parallel processing for 6 weeks before each cutover to validate accuracy against the legacy system.',
+          body: 'Sequenced the migration starting with the smallest region (Asia Pacific) as a canary. Defined rollback criteria, trained regional champions, and ran parallel processing for 6 weeks before each cutover to validate accuracy against the legacy system.',
         },
       ],
     },
     built: {
       heading: 'What shipped',
       items: [
-        { label: 'JAIDA: NLP/RAG Invoice Extraction', desc: 'End-to-end pipeline extracting structured data from PDFs, emails, and EDI files. PII redaction baked into the pipeline before any data hits storage.' },
+        { label: 'AI Invoice Extraction (NLP/RAG)', desc: 'End-to-end pipeline extracting structured data from PDFs, emails, and EDI files. PII redaction baked into the pipeline before any data hits storage.' },
         { label: 'LLM Hallucination Guardrails', desc: 'Confidence scoring on every extracted field. Low-confidence fields flagged for human review rather than auto-populated, critical for a finance context where errors have real dollar consequences.' },
-        { label: 'SAP S/4HANA → AWS Migration', desc: 'Full migration from SAP monolith to microservices on AWS, modernizing enterprise payment platforms across five regions. Event-driven architecture with SQS queues between extraction, validation, and approval stages.' },
+        { label: 'SAP S/4HANA → AWS Migration', desc: 'Full migration from SAP monolith to microservices on AWS, modernizing enterprise payment platforms across four regions. Event-driven architecture with SQS queues between extraction, validation, and approval stages.' },
         { label: 'AI Anomaly Detection in ERP', desc: 'ML model running on ERP transaction data to flag invoice patterns that historically preceded compliance findings. Cut downstream errors by 40%.' },
       ],
     },
@@ -61,35 +60,32 @@ export const caseStudies = [
       items: [
         { before: '12% error rate', after: '<2% error rate', label: 'Invoice accuracy' },
         { before: '~6 days', after: '3.7 days', label: 'AP cycle time' },
-        { before: '400+ hrs/mo manual', after: '~60 hrs/mo manual', label: 'Analyst time on data entry' },
         { before: 'Regional silos', after: 'Single unified platform', label: 'System architecture' },
-        { before: 'Manual, ad hoc', after: '+25% via IRIS', label: 'Supplier onboarding (parallel initiative, same portfolio)' },
       ],
     },
     learnings: [
-      { title: 'Stakeholder alignment across regions is the real product', body: 'The technical migration was straightforward compared to getting 5 regional finance controllers to agree on a shared data model. I learned to customise the "why this matters" narrative per region rather than using a single global deck.' },
+      { title: 'Stakeholder alignment across regions is the real product', body: 'The technical migration was straightforward compared to getting regional finance controllers to agree on a shared data model. I learned to customise the "why this matters" narrative per region rather than using a single global deck.' },
       { title: 'Trust in AI requires visible safety rails, not just accuracy metrics', body: 'Finance teams didn\'t care that the model was 94% accurate. They cared about what happened to the 6%. Building the human-in-the-loop review UI first, before the pipeline was fully accurate, was the decision that unlocked adoption.' },
-      { title: 'Canary rollouts are non-negotiable for enterprise migrations', body: 'Running APAC as a canary region for 6 weeks before the full rollout surfaced 3 edge cases in the extraction pipeline that would have been catastrophic at scale. Never skip the canary.' },
+      { title: 'Canary rollouts are non-negotiable for enterprise migrations', body: 'Running Asia Pacific as a canary region for 6 weeks before the full rollout surfaced 3 edge cases in the extraction pipeline that would have been catastrophic at scale. Never skip the canary.' },
     ],
   },
   {
     slug: 'deloitte-compliance',
     tag: 'GovTech · Compliance SaaS',
     company: 'Deloitte Consulting',
-    period: 'May – Oct 2025',
+    period: 'Apr – Oct 2025',
     title: 'State Education Compliance Platform',
     hook: 'Caught 50+ critical defects before launch. Cut bug fix time by 60%. Without adding a single headcount.',
     accentColor: '#047857',
     metrics: [
       { value: '50+', label: 'Defects caught pre-launch' },
-      { value: '41%', label: 'Data accuracy lift' },
       { value: '1.6d', label: 'MTTR (was 4 days)' },
       { value: '15+', label: 'State agencies served' },
     ],
     problem: {
       heading: 'No QA process. 15 state agencies. A hard launch deadline.',
       body: [
-        'Deloitte was building a compliance platform to help 15+ state education agencies manage federal reporting requirements. The problem: the platform was 8 weeks from launch with no formal UAT process, a backlog of 1,200+ items with zero prioritisation, and data accuracy running at roughly 59%, meaning 4-in-10 compliance records had errors that could trigger federal audit findings.',
+        'Deloitte was building a compliance platform to help 15+ state education agencies manage federal reporting requirements. The problem: the platform was 8 weeks from launch with no formal UAT process and a backlog of 1,200+ items with zero prioritisation, and compliance records had errors that could trigger federal audit findings.',
         'The QA-to-Engineering handoff was entirely informal. Testers filed bugs in an email chain. Engineers triaged based on who was loudest. The result was a 4-day average MTTR, with critical bugs getting stuck in a queue behind cosmetic fixes.',
       ],
       callout: 'A single missed federal compliance deadline for a state agency can trigger funding clawbacks worth millions of dollars. The stakes were high.',
@@ -125,13 +121,12 @@ export const caseStudies = [
         { label: 'Structured UAT Lifecycle', desc: '6-module test framework with entry/exit criteria, test case library, and sign-off gates. Adopted as Deloitte\'s internal standard for GovTech engagements.' },
         { label: 'AI-Assisted Backlog Clustering', desc: 'NLP clustering pipeline that reduced a 1,200-item backlog by 34% in a single session. Freed the team to focus on what actually mattered for launch.' },
         { label: 'P0–P3 Triage System', desc: 'Severity-based SLA framework with real-time Jira tracking. P0 bugs had a 4-hour response target; MTTR dropped from 4 days to 1.6 days within 2 sprint cycles.' },
-        { label: 'Data Quality Monitoring Dashboard', desc: 'Power BI dashboard tracking compliance record accuracy across all 15 agencies in real time. Lifted data accuracy from 59% to 100% at launch (41% lift).' },
+        { label: 'Data Quality Monitoring Dashboard', desc: 'Power BI dashboard tracking compliance records across all 15 agencies in real time.' },
       ],
     },
     results: {
       heading: 'Results at launch',
       items: [
-        { before: '59% accuracy', after: '100% accuracy', label: 'Compliance data quality' },
         { before: '4.0 days avg', after: '1.6 days avg', label: 'Bug resolution time (MTTR)' },
         { before: '1,200+ items', after: '~790 items', label: 'Backlog size after clustering' },
         { before: 'Informal email QA', after: 'Structured 6-module UAT', label: 'QA process' },
@@ -146,22 +141,21 @@ export const caseStudies = [
   {
     slug: 'cygnus-aml',
     tag: 'FinTech · Regulatory Reporting',
-    company: 'Cygnus Compliance / Bank of China',
+    company: 'Cygnus Compliance',
     period: 'Jan – Mar 2025',
     title: 'AML & ISO 20022 Compliance Engine',
-    hook: 'Zero to compliance-ready MVP in 8 weeks. $50M+ in transaction volume on day one.',
+    hook: 'Zero to compliance-ready MVP in 8 weeks, for a global bank.',
     accentColor: '#B45309',
     metrics: [
-      { value: '$50M+', label: 'Transaction volume at launch' },
-      { value: '97%', label: 'Submission accuracy' },
+      { value: '97%', label: 'Filing success (was ~85%)' },
       { value: '60%', label: 'Fewer escalations' },
       { value: '8 wks', label: 'Discovery to MVP' },
     ],
     problem: {
-      heading: 'An international bank with a 8-week deadline and no product',
+      heading: 'A global bank with an 8-week deadline and no product',
       body: [
-        'Bank of China\'s US compliance team needed a regulatory reporting engine that could handle ISO 20022 transaction reporting and AML/KYC screening before a hard regulatory deadline. They came to Cygnus Compliance with 8 weeks on the clock, no existing product to build on, and a compliance team that had never used a software-driven reporting workflow.',
-        'The submission accuracy problem was the sharpest risk: manual compliance submissions were running at 85% accuracy, meaning 15% of reports had errors that required manual remediation, a process that took 2-3 days per submission and was creating a backlog of escalations that threatened the compliance deadline.',
+        'A global bank\'s US compliance team needed a regulatory reporting engine that could handle ISO 20022 transaction reporting and AML/KYC screening before a hard regulatory deadline. They came to Cygnus Compliance with 8 weeks on the clock, no existing product to build on, and a compliance team that had never used a software-driven reporting workflow.',
+        'The filing success problem was the sharpest risk: manual compliance submissions were running at ~85% filing success, meaning about 15% of reports had errors that required manual remediation, a process that took 2-3 days per submission and was creating a backlog of escalations that threatened the compliance deadline.',
       ],
       callout: 'Missing the ISO 20022 deadline would have resulted in regulatory sanctions. There was no option to slip the timeline.',
     },
@@ -171,12 +165,12 @@ export const caseStudies = [
         {
           num: '01',
           title: 'Rapid discovery in week 1',
-          body: 'Ran a 5-day discovery sprint with Bank of China\'s compliance officers and IT team. Mapped the full regulatory reporting workflow, identified the 8 data fields with the highest error rates, and documented the PCI-DSS and AML/KYC constraints that the product had to satisfy.',
+          body: 'Ran a 5-day discovery sprint with the bank\'s compliance officers and IT team. Mapped the full regulatory reporting workflow, identified the 8 data fields with the highest error rates, and documented the PCI-DSS and AML/KYC constraints that the product had to satisfy.',
         },
         {
           num: '02',
           title: 'Defined MVP scope with hard constraints',
-          body: 'With 8 weeks total, I defined an MVP that covered only the ISO 20022 and core AML reporting flows, explicitly out-of-scoping KYC onboarding and audit trail features for v2. Got sign-off from the Bank of China compliance lead on the scope in writing before any engineering started.',
+          body: 'With 8 weeks total, I defined an MVP that covered only the ISO 20022 and core AML reporting flows, explicitly out-of-scoping KYC onboarding and audit trail features for v2. Got sign-off from the bank\'s compliance lead on the scope in writing before any engineering started.',
         },
         {
           num: '03',
@@ -186,7 +180,7 @@ export const caseStudies = [
         {
           num: '04',
           title: 'Pre-launch accuracy validation',
-          body: 'In week 7-8, ran the reporting engine in parallel with the manual process on 200 real transactions. Measured accuracy field-by-field. Identified 3 systematic errors in the XML serialisation layer and fixed them before go-live. Accuracy went from 91% in the first parallel run to 97% at launch.',
+          body: 'In week 7-8, ran the reporting engine in parallel with the manual process on 200 real transactions. Measured filing success field-by-field. Identified 3 systematic errors in the XML serialisation layer and fixed them before go-live. Filing success went from ~91% in the first parallel run to ~97% at launch.',
         },
       ],
     },
@@ -202,7 +196,7 @@ export const caseStudies = [
     results: {
       heading: 'Results at and after launch',
       items: [
-        { before: '85% accuracy', after: '97% accuracy', label: 'Regulatory submission accuracy' },
+        { before: '~85%', after: '~97%', label: 'Regulatory filing success' },
         { before: '2-3 days/submission', after: 'Same-day', label: 'Error remediation time' },
         { before: 'Manual process', after: 'Automated + monitored', label: 'AML screening' },
         { before: 'High escalation volume', after: '60% fewer tickets', label: 'Compliance escalations (2 sprints)' },
@@ -211,7 +205,7 @@ export const caseStudies = [
     learnings: [
       { title: 'Usability testing with compliance officers is different from testing with end users', body: 'Compliance officers think in regulation clauses, not UX flows. Framing usability tests around real regulatory scenarios ("show me how you\'d submit a SEPA credit transfer") unlocked far more useful feedback than task-based prompts.' },
       { title: 'Parallel running is worth the extra engineering cost', body: 'Running the new engine alongside the manual process for 2 weeks before launch cost roughly 20 extra engineering hours. It caught 3 systematic bugs that would have caused submission failures on day one. Always worth it.' },
-      { title: 'Written MVP scope sign-off is a PM\'s best friend in regulated industries', body: 'Getting the Bank of China compliance lead to explicitly sign off on what was out-of-scope prevented two scope creep attempts during the sprint. In regulated industries, undocumented scope is a liability.' },
+      { title: 'Written MVP scope sign-off is a PM\'s best friend in regulated industries', body: 'Getting the bank\'s compliance lead to explicitly sign off on what was out-of-scope prevented two scope creep attempts during the sprint. In regulated industries, undocumented scope is a liability.' },
     ],
   },
   {
@@ -224,7 +218,7 @@ export const caseStudies = [
     accentColor: '#BE123C',
     metrics: [
       { value: '75K', label: 'App installs' },
-      { value: '33%', label: 'Onboarding completion lift' },
+      { value: '33 pts', label: 'Onboarding completion lift' },
       { value: '61%', label: '6-mo retention (↑ from 46%)' },
       { value: '40%', label: 'DAU/MAU ratio in Q1' },
     ],
@@ -288,7 +282,7 @@ export const caseStudies = [
   {
     slug: 'locus',
     tag: 'AI · Organizational Memory',
-    company: 'Product & Program Lead · AI PM Bootcamp',
+    company: 'Product & Program Lead',
     period: '2026',
     title: 'Locus AI: The Memory Layer for Intelligent Work',
     hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. I lead a distributed team of 15+ building Locus AI, a persistent, permission-aware organizational memory layer for people and AI agents, personally designing 40+ screens end-to-end in Figma before scoping engineering.",

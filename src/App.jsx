@@ -499,7 +499,7 @@ export default function App() {
 
               {/* Bio */}
               <motion.p {...up(0.1)} style={{ fontSize: '0.9375rem', color: C.muted, maxWidth: '480px', marginBottom: '28px', lineHeight: 1.75 }}>
-                I lead an AI invoice product at Johnson & Johnson across four regions, and I co-founded Locus AI. Before that, I launched an anti-money-laundering platform for a global bank in 8 weeks.
+                I lead a $75M+ AI and digital transformation portfolio at Johnson & Johnson across four regions, and I co-founded Locus AI. Before that, I launched an anti-money-laundering platform for a global bank in 8 weeks.
               </motion.p>
 
               {/* CTAs */}

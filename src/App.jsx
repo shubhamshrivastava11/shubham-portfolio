@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Mail, Briefcase, GraduationCap, Award, ArrowRight, Download, MapPin, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { LinkedIn, Brand } from './components/Brand';
+import { LinkedIn, GitHub, Brand } from './components/Brand';
 
 /* Explicit prev/next controls for horizontal decks — horizontal scroll is
    easy to miss (no vertical-scroll muscle memory, no swipe on desktop), so
@@ -215,6 +215,14 @@ const projects = [
 /* ── Work section structure ── */
 const FEATURED_WORK = [
   {
+    projectId: 'locus', name: 'Locus AI', industry: 'AI · Organizational Memory', flagship: true,
+    problem: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem.",
+    decision: 'I co-founded Locus AI and lead product vision, customer research, scope, and go-to-market for a team of 15+.',
+    result: '40+ users have joined the pilot across ten workplace connectors.',
+    url: 'https://locusaiapp.com',
+    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9' },
+  },
+  {
     projectId: 'jj-ai-invoice', name: 'AI Invoice Pipeline & Cloud Migration', industry: 'MedTech · Enterprise AI',
     problem: "J&J's invoice processing ran on decade-old SAP infrastructure: siloed across four global regions, manual at scale, and accumulating compliance risk.",
     decision: 'I led a global SAP S/4HANA → AWS modernization and shipped an enterprise AI platform built on LLMs, RAG, and NLP.',
@@ -225,13 +233,6 @@ const FEATURED_WORK = [
     problem: 'No existing product, a hard regulatory deadline, and a global bank needing ISO 20022 + AML compliance from zero.',
     decision: 'I led the full lifecycle in 8 weeks: discovery, three rounds of usability testing with compliance officers, a prioritized roadmap, and shipping to production.',
     result: 'Filing success up from ~85% to ~97%.',
-  },
-  {
-    projectId: 'locus', name: 'Locus AI', industry: 'AI · Organizational Memory',
-    problem: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem.",
-    decision: 'I co-founded Locus AI and lead product vision, customer research, scope, and go-to-market for a team of 15+.',
-    result: '40+ users have joined the pilot across ten workplace connectors.',
-    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9' },
   },
 ];
 
@@ -520,6 +521,12 @@ export default function App() {
                   onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; }}>
                   <LinkedIn/>
                 </a>
+                <a href="https://github.com/shubhamshrivastava11" target="_blank" rel="noreferrer" aria-label="GitHub"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(20,18,38,0.045)', color: C.muted, border: `1px solid ${C.border}`, padding: '10px 16px', borderRadius: '980px', textDecoration: 'none', transition: 'color 0.15s, border-color 0.15s' }}
+                  onMouseEnter={e => { e.currentTarget.style.color = C.text; e.currentTarget.style.borderColor = 'rgba(20,18,38,0.25)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; }}>
+                  <GitHub/>
+                </a>
               </motion.div>
 
               {/* Location */}
@@ -566,16 +573,23 @@ export default function App() {
             <SH eyebrow="Selected Work" title="Products I've built & shipped"/>
           </motion.div>
 
-          {/* Featured work — three large cards, in order: J&J, the bank, Locus AI */}
+          {/* Featured work — three large cards, Locus AI first (flagship) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '40px' }}>
             {FEATURED_WORK.map((f, i) => {
               const p = projects.find(pr => pr.id === f.projectId);
               return (
                 <motion.article key={f.projectId} {...up(i * 0.06)} className="glass-card"
-                  style={{ padding: '26px 28px', border: `1px solid rgba(124,58,237,0.22)`, boxShadow: '0 0 32px rgba(124,58,237,0.07)' }}>
+                  style={f.flagship
+                    ? { padding: '26px 28px', position: 'relative', border: '1px solid rgba(132,204,22,0.4)', boxShadow: '0 0 0 1px rgba(132,204,22,0.12), 0 0 40px rgba(132,204,22,0.12)' }
+                    : { padding: '26px 28px', border: `1px solid rgba(124,58,237,0.22)`, boxShadow: '0 0 32px rgba(124,58,237,0.07)' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '10px' }}>
                     <div>
-                      <h3 style={{ fontSize: '1.1875rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', lineHeight: 1.3, marginBottom: '2px' }}>{f.name}</h3>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+                        <h3 style={{ fontSize: '1.1875rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', lineHeight: 1.3 }}>{f.name}</h3>
+                        {f.flagship && (
+                          <span style={{ fontSize: '0.625rem', fontWeight: 700, color: '#4D7C0F', background: 'rgba(132,204,22,0.16)', border: '1px solid rgba(132,204,22,0.4)', padding: '2px 9px', borderRadius: '980px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Flagship</span>
+                        )}
+                      </div>
                       <p style={{ fontSize: '0.75rem', color: C.subtle }}>{f.industry}</p>
                     </div>
                     {p?.badges?.[0] && (
@@ -583,23 +597,33 @@ export default function App() {
                     )}
                   </div>
                   <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.65, marginBottom: '8px' }}>{f.problem}</p>
-                  <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: f.press ? '10px' : '14px' }}>{f.decision}</p>
+                  <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: f.press ? '12px' : '14px' }}>{f.decision}</p>
                   {f.press && (
                     <a href={f.press.url} target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.blue, textDecoration: 'none', marginBottom: '14px' }}
-                      onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}
-                      onMouseLeave={e => e.currentTarget.style.textDecoration = 'none'}>
-                      Featured on {f.press.outlet}: {f.press.note} <ArrowRight size={12}/>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.8125rem', fontWeight: 600, color: '#4D7C0F', background: 'rgba(132,204,22,0.1)', border: '1px solid rgba(132,204,22,0.3)', borderRadius: '980px', padding: '6px 14px', textDecoration: 'none', marginBottom: '14px', transition: 'background 0.15s, border-color 0.15s' }}
+                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(132,204,22,0.18)'; e.currentTarget.style.borderColor = 'rgba(132,204,22,0.5)'; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = 'rgba(132,204,22,0.1)'; e.currentTarget.style.borderColor = 'rgba(132,204,22,0.3)'; }}>
+                      Featured on {f.press.outlet} — {f.press.note} <ArrowRight size={12}/>
                     </a>
                   )}
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingTop: '14px', borderTop: `1px solid ${C.border}` }}>
                     <p style={{ fontSize: '0.875rem', fontWeight: 600, ...GE }}>{f.result}</p>
-                    <Link to={`/case/${f.projectId}`}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: GRAD, color: '#fff', fontSize: '0.8125rem', fontWeight: 600, padding: '8px 18px', borderRadius: '980px', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s', flexShrink: 0 }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(124,58,237,0.45)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
-                      Case study <ArrowRight size={13}/>
-                    </Link>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      {f.url && (
+                        <a href={f.url} target="_blank" rel="noopener noreferrer"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(4,120,87,0.08)', color: C.emerald, border: '1px solid rgba(4,120,87,0.28)', fontSize: '0.8125rem', fontWeight: 600, padding: '8px 16px', borderRadius: '980px', textDecoration: 'none', transition: 'border-color 0.15s' }}
+                          onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(4,120,87,0.5)'}
+                          onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(4,120,87,0.28)'}>
+                          Live site <ArrowRight size={13}/>
+                        </a>
+                      )}
+                      <Link to={`/case/${f.projectId}`}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: GRAD, color: '#fff', fontSize: '0.8125rem', fontWeight: 600, padding: '8px 18px', borderRadius: '980px', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s', flexShrink: 0 }}
+                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(124,58,237,0.45)'; }}
+                        onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+                        Case study <ArrowRight size={13}/>
+                      </Link>
+                    </div>
                   </div>
                 </motion.article>
               );

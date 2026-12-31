@@ -26,7 +26,7 @@ const up = (delay = 0) => ({
 
 const ROADMAP_STATUS = {
   done:    { label: 'Shipped',         color: '#0F766E' },
-  live:    { label: 'Live',            color: '#047857' },
+  live:    { label: 'In Pilot',        color: '#047857' },
   active:  { label: 'In Development',  color: '#7C3AED' },
   planned: { label: 'Planned',         color: '#6B6775' },
 };
@@ -95,15 +95,28 @@ export default function CaseStudy() {
   }
 
   const accent = cs.accentColor;
+  const hasSummary = Boolean(cs.summary);
+  const hasMyRole = Boolean(cs.myRole);
+  const hasAudience = Boolean(cs.audience);
   const hasAiHypothesis = Boolean(cs.aiHypothesis);
   const hasVoc = Boolean(cs.voc);
+  const hasPrioritization = Boolean(cs.prioritization);
   const hasArchitecture = Boolean(cs.architecture);
+  const hasBuilt = Boolean(cs.built);
   const hasModelEval = Boolean(cs.modelEval);
+  const hasSuccessMetrics = Boolean(cs.successMetrics && cs.successMetrics.length);
+  const hasRisks = Boolean(cs.risks && cs.risks.length);
   const hasRoadmap = Boolean(cs.roadmap && cs.roadmap.length);
-  const hasScalability = Boolean(cs.scalability);
   const hasGallery = Boolean(cs.gallery && cs.gallery.length);
   const hasGtm = Boolean(cs.gtm);
-  const order = ['problem', hasAiHypothesis && 'aiHypothesis', hasVoc && 'voc', 'approach', hasArchitecture && 'architecture', 'built', hasModelEval && 'modelEval', hasRoadmap && 'roadmap', hasScalability && 'scalability', hasGallery && 'gallery', hasGtm && 'gtm', 'results', 'learnings'].filter(Boolean);
+  const hasResults = Boolean(cs.results);
+  const order = [
+    hasSummary && 'summary', hasMyRole && 'myRole', 'problem', hasAudience && 'audience',
+    hasVoc && 'voc', hasAiHypothesis && 'aiHypothesis', hasPrioritization && 'prioritization',
+    'approach', hasArchitecture && 'architecture', hasBuilt && 'built', hasGallery && 'gallery',
+    hasModelEval && 'modelEval', hasSuccessMetrics && 'successMetrics', hasRisks && 'risks',
+    hasGtm && 'gtm', hasResults && 'results', 'learnings', hasRoadmap && 'roadmap',
+  ].filter(Boolean);
   const num = Object.fromEntries(order.map((key, i) => [key, String(i + 1).padStart(2, '0')]));
 
   return (
@@ -140,6 +153,46 @@ export default function CaseStudy() {
 
         <div style={{ height: '1px', background: 'rgba(20,18,38,0.10)', marginBottom: '48px' }}/>
 
+        {/* Summary */}
+        {hasSummary && (
+          <motion.section {...up(0.03)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.summary} label="Summary"/>
+            <div className="grid md:grid-cols-2 gap-3">
+              {[
+                ['Problem', cs.summary.problem],
+                ['My role', cs.summary.role],
+                ['Key decision', cs.summary.decision],
+                ['Result', cs.summary.result],
+              ].map(([label, text]) => (
+                <div key={label} style={{ padding: '16px 18px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.625rem', fontWeight: 700, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '6px' }}>{label}</p>
+                  <p style={{ fontSize: '0.875rem', color: C.text, lineHeight: 1.6 }}>{text}</p>
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', fontWeight: 700, color: accent, background: `${accent}14`, border: `1px solid ${accent}30`, borderRadius: '980px', padding: '4px 12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Status: {cs.summary.status}
+            </div>
+          </motion.section>
+        )}
+
+        {/* My Role */}
+        {hasMyRole && (
+          <motion.section {...up(0.04)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.myRole} label="My Role"/>
+            <div className="grid md:grid-cols-2 gap-3">
+              <div style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: accent, marginBottom: '8px' }}>What I did</p>
+                <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.7 }}>{cs.myRole.mine}</p>
+              </div>
+              <div style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: C.subtle, marginBottom: '8px' }}>What the team did</p>
+                <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.7 }}>{cs.myRole.team}</p>
+              </div>
+            </div>
+          </motion.section>
+        )}
+
         {/* Problem */}
         <motion.section {...up(0.05)} style={{ marginBottom: '48px' }}>
           <SLabel accent={accent} num={num.problem} label="The Problem"/>
@@ -151,6 +204,15 @@ export default function CaseStudy() {
             <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72, fontStyle: 'italic' }}>{cs.problem.callout}</p>
           </div>
         </motion.section>
+
+        {/* Who It's For */}
+        {hasAudience && (
+          <motion.section {...up(0.052)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.audience} label="Who It's For"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '16px' }}>{cs.audience.heading}</h2>
+            <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.78 }}>{cs.audience.body}</p>
+          </motion.section>
+        )}
 
         {/* AI Hypothesis */}
         {hasAiHypothesis && (
@@ -184,9 +246,11 @@ export default function CaseStudy() {
               ))}
             </div>
 
-            <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${C.border}`, marginBottom: '20px' }}>
-              <img src={cs.voc.image} alt={cs.voc.imageAlt} loading="lazy" style={{ width: '100%', display: 'block' }}/>
-            </div>
+            {cs.voc.image && (
+              <div style={{ borderRadius: '14px', overflow: 'hidden', border: `1px solid ${C.border}`, marginBottom: '20px' }}>
+                <img src={cs.voc.image} alt={cs.voc.imageAlt} loading="lazy" style={{ width: '100%', display: 'block' }}/>
+              </div>
+            )}
 
             <div style={{ marginBottom: '20px' }}>
               <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>Hypothesis validation</p>
@@ -227,6 +291,29 @@ export default function CaseStudy() {
           </motion.section>
         )}
 
+        {/* Prioritization */}
+        {hasPrioritization && (
+          <motion.section {...up(0.075)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.prioritization} label="Prioritization"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.prioritization.heading}</h2>
+            <div className="grid md:grid-cols-3 gap-3">
+              {cs.prioritization.columns.map((col, i) => (
+                <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>{col.label}</p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {col.items.map((it, j) => (
+                      <div key={j}>
+                        <p style={{ fontSize: '0.875rem', fontWeight: 600, color: C.text, marginBottom: '3px' }}>{it.title}</p>
+                        {it.reason && <p style={{ fontSize: '0.8125rem', color: C.subtle, lineHeight: 1.55 }}>{it.reason}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
         {/* Approach */}
         <motion.section {...up(0.08)} style={{ marginBottom: '48px' }}>
           <SLabel accent={accent} num={num.approach} label="My Approach"/>
@@ -257,21 +344,44 @@ export default function CaseStudy() {
         )}
 
         {/* What I Built */}
-        <motion.section {...up(0.1)} style={{ marginBottom: '48px' }}>
-          <SLabel accent={accent} num={num.built} label="What I Built"/>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.built.heading}</h2>
-          <div className="grid md:grid-cols-2 gap-3">
-            {cs.built.items.map((item, i) => (
-              <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '6px' }}>
-                  <ChevronRight size={13} style={{ color: accent, flexShrink: 0, marginTop: '2px' }}/>
-                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text }}>{item.label}</p>
+        {hasBuilt && (
+          <motion.section {...up(0.1)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.built} label="What I Built"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.built.heading}</h2>
+            <div className="grid md:grid-cols-2 gap-3">
+              {cs.built.items.map((item, i) => (
+                <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '6px' }}>
+                    <ChevronRight size={13} style={{ color: accent, flexShrink: 0, marginTop: '2px' }}/>
+                    <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text }}>{item.label}</p>
+                  </div>
+                  <p style={{ fontSize: '0.875rem', color: C.muted, lineHeight: 1.65, paddingLeft: '21px' }}>{item.desc}</p>
                 </div>
-                <p style={{ fontSize: '0.875rem', color: C.muted, lineHeight: 1.65, paddingLeft: '21px' }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </motion.section>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Product Design Gallery */}
+        {hasGallery && (
+          <motion.section {...up(0.11)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.gallery} label="Product Design"/>
+            {cs.galleryIntro && (
+              <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72, marginBottom: '24px' }}>{cs.galleryIntro}</p>
+            )}
+            <div className="grid md:grid-cols-2 gap-3">
+              {cs.gallery.map((g, i) => (
+                <div key={i} style={{ borderRadius: '14px', overflow: 'hidden', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <img src={g.src} alt={g.alt} loading="lazy" style={{ width: '100%', display: 'block', borderBottom: `1px solid ${C.border}` }}/>
+                  <div style={{ padding: '12px 16px' }}>
+                    <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, marginBottom: '2px' }}>{g.title}</p>
+                    <p style={{ fontSize: '0.8125rem', color: C.subtle, lineHeight: 1.55 }}>{g.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* Model Evaluation */}
         {hasModelEval && (
@@ -292,6 +402,100 @@ export default function CaseStudy() {
             </div>
           </motion.section>
         )}
+
+        {/* Success Measures */}
+        {hasSuccessMetrics && (
+          <motion.section {...up(0.103)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.successMetrics} label="Success Measures"/>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {cs.successMetrics.map((m, i) => (
+                <div key={i} style={{ padding: '16px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.6875rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '6px' }}>{m.metric}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+                    <span style={{ fontSize: '0.875rem', color: C.text }}><strong>Target:</strong> {m.target}</span>
+                    <span style={{ fontSize: '0.875rem', color: C.subtle }}><strong>Actual:</strong> {m.actual}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Top Risks */}
+        {hasRisks && (
+          <motion.section {...up(0.106)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.risks} label="Top Risks"/>
+            <div className="grid md:grid-cols-3 gap-3">
+              {cs.risks.map((r, i) => (
+                <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#B45309', marginBottom: '6px' }}>Risk</p>
+                  <p style={{ fontSize: '0.875rem', color: C.text, lineHeight: 1.6, marginBottom: '12px' }}>{r.risk}</p>
+                  <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: accent, marginBottom: '6px' }}>Response</p>
+                  <p style={{ fontSize: '0.875rem', color: C.muted, lineHeight: 1.6 }}>{r.response}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* GTM Strategy */}
+        {hasGtm && (
+          <motion.section {...up(0.115)} style={{ marginBottom: '48px' }}>
+            <SLabel accent={accent} num={num.gtm} label="GTM Strategy"/>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.gtm.heading}</h2>
+            <div className="grid md:grid-cols-2 gap-3">
+              {[cs.gtm.now, cs.gtm.next].map((col, ci) => (
+                <div key={ci} style={{ padding: '20px 22px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>{col.label}</p>
+                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '10px' }}>{col.title}</p>
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {col.items.map((it, j) => (
+                      <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>
+                        <span style={{ color: accent, fontWeight: 700, flexShrink: 0, marginTop: '1px' }}>→</span>
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Results */}
+        {hasResults && (
+        <motion.section {...up(0.12)} style={{ marginBottom: '48px' }}>
+          <SLabel accent={accent} num={num.results} label="Results"/>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.results.heading}</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {cs.results.items.map((r, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                <div style={{ flex: 1 }}>
+                  <p style={{ fontSize: '0.6875rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '6px' }}>{r.label}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <span style={{ fontSize: '0.9375rem', color: C.subtle, textDecoration: 'line-through' }}>{r.before}</span>
+                    <span style={{ fontSize: '0.75rem', color: C.subtle }}>→</span>
+                    <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{r.after}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+        )}
+
+        {/* Learnings */}
+        <motion.section {...up(0.14)} style={{ marginBottom: '64px' }}>
+          <SLabel accent={accent} num={num.learnings} label="What I Learned"/>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {cs.learnings.map((l, i) => (
+              <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
+                <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '6px' }}>{l.title}</p>
+                <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72 }}>{l.body}</p>
+              </div>
+            ))}
+          </div>
+        </motion.section>
 
         {/* Roadmap — scroll-triggered, staggered timeline */}
         {hasRoadmap && (
@@ -334,101 +538,6 @@ export default function CaseStudy() {
             </div>
           </motion.section>
         )}
-
-        {/* Scalability */}
-        {hasScalability && (
-          <motion.section {...up(0.107)} style={{ marginBottom: '48px' }}>
-            <SLabel accent={accent} num={num.scalability} label="Scalability"/>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.scalability.heading}</h2>
-            <div className="grid md:grid-cols-3 gap-3">
-              {cs.scalability.stages.map((s, i) => (
-                <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
-                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>{s.label}</p>
-                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '6px' }}>{s.title}</p>
-                  <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.65 }}>{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Product Design Gallery */}
-        {hasGallery && (
-          <motion.section {...up(0.11)} style={{ marginBottom: '48px' }}>
-            <SLabel accent={accent} num={num.gallery} label="Product Design"/>
-            {cs.galleryIntro && (
-              <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72, marginBottom: '24px' }}>{cs.galleryIntro}</p>
-            )}
-            <div className="grid md:grid-cols-2 gap-3">
-              {cs.gallery.map((g, i) => (
-                <div key={i} style={{ borderRadius: '14px', overflow: 'hidden', background: C.surface, border: `1px solid ${C.border}` }}>
-                  <img src={g.src} alt={g.alt} loading="lazy" style={{ width: '100%', display: 'block', borderBottom: `1px solid ${C.border}` }}/>
-                  <div style={{ padding: '12px 16px' }}>
-                    <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, marginBottom: '2px' }}>{g.title}</p>
-                    <p style={{ fontSize: '0.8125rem', color: C.subtle, lineHeight: 1.55 }}>{g.caption}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* GTM Strategy */}
-        {hasGtm && (
-          <motion.section {...up(0.115)} style={{ marginBottom: '48px' }}>
-            <SLabel accent={accent} num={num.gtm} label="GTM Strategy"/>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.gtm.heading}</h2>
-            <div className="grid md:grid-cols-2 gap-3">
-              {[cs.gtm.now, cs.gtm.next].map((col, ci) => (
-                <div key={ci} style={{ padding: '20px 22px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
-                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>{col.label}</p>
-                  <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '10px' }}>{col.title}</p>
-                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    {col.items.map((it, j) => (
-                      <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>
-                        <span style={{ color: accent, fontWeight: 700, flexShrink: 0, marginTop: '1px' }}>→</span>
-                        <span>{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Results */}
-        <motion.section {...up(0.12)} style={{ marginBottom: '48px' }}>
-          <SLabel accent={accent} num={num.results} label="Results"/>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', marginBottom: '20px' }}>{cs.results.heading}</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {cs.results.items.map((r, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: '0.6875rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '6px' }}>{r.label}</p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: '0.9375rem', color: C.subtle, textDecoration: 'line-through' }}>{r.before}</span>
-                    <span style={{ fontSize: '0.75rem', color: C.subtle }}>→</span>
-                    <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{r.after}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* Learnings */}
-        <motion.section {...up(0.14)} style={{ marginBottom: '64px' }}>
-          <SLabel accent={accent} num={num.learnings} label="What I Learned"/>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {cs.learnings.map((l, i) => (
-              <div key={i} style={{ padding: '18px 20px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}` }}>
-                <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: C.text, marginBottom: '6px' }}>{l.title}</p>
-                <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.72 }}>{l.body}</p>
-              </div>
-            ))}
-          </div>
-        </motion.section>
 
         {/* Bottom nav */}
         <motion.div {...up(0.16)}>

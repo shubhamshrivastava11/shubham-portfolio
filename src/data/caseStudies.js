@@ -282,24 +282,38 @@ export const caseStudies = [
   {
     slug: 'locus',
     tag: 'AI · Organizational Memory',
-    company: 'Product & Program Lead',
+    company: 'Co-founder',
     period: '2026',
     title: 'Locus AI: The Memory Layer for Intelligent Work',
-    hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. I lead a distributed team of 15+ building Locus AI, a persistent, permission-aware organizational memory layer for people and AI agents, personally designing 40+ screens end-to-end in Figma before scoping engineering.",
+    hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. I co-founded Locus AI, a persistent, permission-aware organizational memory layer for people and AI agents, now in pilot with a distributed team of 15+ across engineering, data science, and design.",
     accentColor: '#4F46E5',
     metrics: [
-      { value: '40+', label: 'Users in controlled adoption' },
-      { value: '30+', label: 'Customer conversations' },
-      { value: '20+', label: 'Workplace connectors' },
-      { value: '40+', label: 'Screens designed' },
+      { value: '15+', label: 'Team members' },
+      { value: '40+', label: 'Users have joined' },
+      { value: '10',  label: 'Connectors in pilot' },
     ],
+    summary: {
+      problem: "Teams lose track of why decisions were made, and an AI agent trained on stale documentation inherits the same blind spot.",
+      role: 'Co-founder — product vision, customer research, requirements, scope, and go-to-market, plus hands-on design and engineering.',
+      decision: 'Built a read-only, zero-workflow-change integration instead of another tool people have to remember to update.',
+      result: '40+ users have joined the pilot across ten workplace connectors.',
+      status: 'In pilot',
+    },
+    myRole: {
+      mine: 'I led product vision, customer research, requirements, first-version scope, and go-to-market. I also worked hands-on: I designed some of the product\'s screens and built parts of the front end and back end myself.',
+      team: 'Engineering, data science, and UI/UX design made up the rest of the 15-person team. The product\'s screens, in particular, are a team effort, not something I designed alone.',
+    },
     problem: {
-      heading: 'Workplace context doesn\'t disappear, it just becomes unreachable',
+      heading: "A citably wrong answer is worse than no answer",
       body: [
-        'Critical context, decisions, rationale, who owns what and why it changed, is fragmented across Slack threads, Notion docs, email, and every tool a team touches, then it decays with time. Retrieval tools can fetch a fact if you already know where to look; they can\'t tell you whether that fact is still current, what replaced it, or why it changed. That\'s a different, harder problem than search.',
-        'The evolution of the question tells the story: Enterprise Search asks "Where is the information?" Traditional RAG asks "What information is relevant?" Locus AI\'s MVP 01 asks "What is relevant, and where did it come from?" MVP 02 goes further: "What changed, what is current, why, and what evidence supports it?"',
+        "A customer asks Locus AI's agent whether the free plan covers their whole team. The agent says yes, because the help page says so. The team changed that rule on Monday, in Slack, and the help page hasn't caught up yet. The agent is confidently, citably wrong.",
+        "That's the sharper version of a problem every team already has: context, decisions, rationale, who owns what and why it changed, is fragmented across Slack threads, Notion docs, and email, and it decays with time. Retrieval tools can fetch a fact if you already know where to look. They can't tell you whether that fact is still current, what replaced it, or why it changed.",
       ],
-      callout: 'Across 30+ customer conversations and a structured 25-interview VoC study, the pattern held everywhere: people don\'t lack information, they lack a persistent, trustworthy record of how that information evolved.',
+      callout: "Across a structured 25-interview study, the same root cause kept showing up: people don't lack information, they lack a persistent, trustworthy record of how that information evolved.",
+    },
+    audience: {
+      heading: "Who it's for",
+      body: "Locus AI is built for product, engineering, and design teams who already have the answer somewhere in Slack, Gmail, or Notion, they just can't find it reliably. Today, most of them get by on pinned Slack messages and Notion docs that fall out of date, or on whoever has been there longest being the one who remembers why a decision was made.",
     },
     aiHypothesis: {
       heading: 'The bet: trust and continuity, not retrieval, is the bottleneck',
@@ -309,13 +323,11 @@ export const caseStudies = [
         'It\'s why the product is built around a Memory → Citation → View Original trust flow rather than a confidence score, and why MVP 02 is Canonical Memory Objects (tracking freshness, supersession, and conflict) instead of a bigger retrieval index.',
       ],
       callout: 'Hypothesis: the hard problem in enterprise AI isn\'t finding information, it\'s knowing whether the information you found is still true. Solve for trust and continuity, and retrieval becomes the easy part.',
-      evidence: 'Tested against 30+ customer conversations and a structured 25-interview VoC study, not assumed.',
+      evidence: 'Tested against a structured 25-interview VoC study, not assumed.',
     },
     voc: {
-      heading: '25 structured interviews, 4 hypotheses scored',
-      intro: "Before designing a single screen, I ran structured VoC interviews (25 completed against a target of 22) with PMs, engineers, and designers across enterprise, startup, and consultancy teams, scored on pain intensity, workaround quality, and willingness to pay against four specific hypotheses. This early research, focused on how teams lose track of decisions, was the seed that grew into Locus AI's broader organizational-memory thesis: 30+ follow-on customer conversations confirmed the same root cause shows up well beyond decisions alone.",
-      image: '/locus/locus-voc-dashboard.png',
-      imageAlt: 'Locus AI VoC research dashboard: 25 interviews, hypothesis validation, and signal score distribution',
+      heading: '25 structured interviews, 5 hypotheses scored',
+      intro: "Before designing a single screen, I ran structured VoC interviews (25 completed against a target of 22) with PMs, engineers, and designers across enterprise, startup, and consultancy teams, scored on pain intensity, workaround quality, and willingness to pay against five specific hypotheses. This research, focused on how teams lose track of decisions, was the seed that grew into Locus AI's broader organizational-memory thesis.",
       stats: [
         { value: '25', label: 'Interviews completed' },
         { value: '12', label: 'ICP: PM / Designer' },
@@ -327,6 +339,7 @@ export const caseStudies = [
         { id: 'H2', label: 'Existing workarounds are inadequate', result: 'confirmed', detail: '9 confirmed · 3 challenged · 13 open; pinned messages and Notion docs don\'t hold up without constant upkeep' },
         { id: 'H3', label: 'Onboarding is a shared pain', result: 'mixed', detail: '4 confirmed · 10 challenged · 11 open, the weakest signal of the five; descoped from MVP rather than forced in' },
         { id: 'H4', label: 'Zero manual entry is non-negotiable', result: 'confirmed', detail: '10 confirmed · 0 challenged · 15 open; nobody pushed back on this one' },
+        { id: 'H5', label: '$12/mo self-serve pricing is viable', result: 'mixed', detail: '8 confirmed · 11 challenged · 6 open, the most contested signal of the five' },
       ],
       quotes: [
         { quote: "By the time I find the Slack thread where we decided, the decision's already been re-litigated twice.", role: 'Senior PM, developer-tools company' },
@@ -334,7 +347,32 @@ export const caseStudies = [
         { quote: "Every new engineer asks the same five questions, and every time it's a senior dev who stops to answer.", role: 'Engineer, AI SaaS startup' },
         { quote: "Honestly, between Confluence and our program managers, we've mostly got this covered.", role: 'PM, enterprise networking company' },
       ],
-      companies: ['Snowflake', 'Figma', 'Plaid', 'Cisco', 'Ford', 'TIAA Cref', 'eBay', 'Mistplay', 'ZS Associates'],
+    },
+    prioritization: {
+      heading: 'What shipped, what waited, what got cut',
+      columns: [
+        {
+          label: 'Must have (v1)',
+          items: [
+            { title: 'Read-only ingestion from day one', reason: 'H2 confirmed existing workarounds decay without upkeep; a read-only listener delivers value without asking teams to change behavior.' },
+            { title: 'Grounded answers with source citations', reason: 'H4 confirmed zero manual entry is non-negotiable, so every answer had to earn trust on its own, via a citation, not a promise.' },
+          ],
+        },
+        {
+          label: 'Later (MVP 02)',
+          items: [
+            { title: 'Freshness, supersession & conflict detection', reason: 'Canonical Memory Objects track whether a memory is still current, scoped from pilot usage rather than guessed upfront.' },
+          ],
+        },
+        {
+          label: 'Not in v1',
+          items: [
+            { title: 'Onboarding brief', reason: 'Only 4 of 25 interviews confirmed the need and 10 challenged it, the weakest signal of the five.' },
+            { title: 'Manual decision logging', reason: '10 of 25 said they would not do it, and nobody argued for it.' },
+            { title: "Posting or editing in users' tools", reason: 'Kept read-only to earn trust before asking for write access.' },
+          ],
+        },
+      ],
     },
     approach: {
       heading: 'From decision-capture insight to a two-part memory system',
@@ -347,23 +385,23 @@ export const caseStudies = [
         {
           num: '02',
           title: 'Chose a read-only, zero-workflow-change integration model',
-          body: 'Ruled out anything that required teams to change behavior, like manually logging decisions. Locus AI connects via OAuth to Slack, Gmail, and Notion as a read-only listener (no exports, no new workflows), so it starts delivering value from day one without any manual data entry.',
+          body: 'Ruled out anything that required teams to change behavior, like manually logging decisions. Locus AI connects via OAuth as a read-only listener (no exports, no new workflows), so it starts delivering value from day one without any manual data entry.',
         },
         {
           num: '03',
-          title: 'Designed 40+ screens in Figma, then shipped MVP 01',
-          body: 'Designed the full product surface, marketing site, onboarding, Memory Explorer, Team Pulse, and Loci, before scoping engineering. MVP 01 is now live across Slack, Gmail, and Notion, in controlled adoption with 40+ users answering: what is relevant, and where did it come from?',
+          title: 'Designed the product, then shipped MVP 01 into pilot',
+          body: 'Designed the full product surface, marketing site, onboarding, Memory Explorer, Team Pulse, and Loci, before scoping engineering. MVP 01 is now in pilot with 40+ users answering: what is relevant, and where did it come from?',
         },
         {
           num: '04',
           title: 'Scoped MVP 02, Memory Intelligence, from pilot usage',
-          body: '30+ post-launch customer conversations and pilot feedback surfaced a deeper need than retrieval: understanding how context changes over time. MVP 02 is in development around Canonical Memory Objects, freshness, supersession, conflict detection, and provenance, moving the product from "what\'s relevant" to "what\'s current, and why."',
+          body: 'Pilot feedback surfaced a deeper need than retrieval: understanding how context changes over time. MVP 02 is in development around Canonical Memory Objects, freshness, supersession, conflict detection, and provenance, moving the product from "what\'s relevant" to "what\'s current, and why."',
         },
       ],
     },
     architecture: {
       heading: "How it's built: read-only ingestion, grounded memory, cited answers",
-      intro: 'Four layers, in production today, plus a fifth now in development:',
+      intro: 'Four layers, in pilot today, plus a fifth now in development:',
       layers: [
         { key: 'sources', title: 'Sources', brands: ['slack', 'gmail', 'notion'], desc: 'Read-only OAuth listeners into Slack, Gmail & Notion. No exports, no manual logging, no new workflow for the team to adopt.' },
         { key: 'memory', title: 'Memory Engine', brands: ['claude', 'fastapi'], desc: 'RAG retrieval over organizational context, orchestrated via the Claude API, MCP, and FastAPI.' },
@@ -371,16 +409,6 @@ export const caseStudies = [
         { key: 'surface', title: 'Product Surface', desc: 'Loci (the conversational assistant), Memory Explorer, and Team Pulse — kept deliberately separate from the memory engine underneath so the interface can change without touching how context is captured and grounded.' },
       ],
       mvp02Layer: { title: 'MVP 02 · Memory Intelligence', status: 'In development', desc: 'Canonical Memory Objects feed back into the Memory Engine to track freshness, supersession, conflict detection, and provenance as context changes over time.' },
-    },
-    built: {
-      heading: 'What\'s live in MVP 01',
-      items: [
-        { label: 'Live memory sources: Slack, Gmail & Notion', desc: 'Read-only, permission-aware ingestion of workplace context as it happens, no exports, no manual logging, no new workflow for the team to adopt.' },
-        { label: 'Memory Explorer', desc: 'Lets users explore Locus AI\'s structured organizational memories directly, rather than firing off a search and hoping the right chunk comes back.' },
-        { label: 'Team Pulse', desc: 'A synthesized digest that surfaces higher-level organizational context and activity, so catching up never means scrolling back through a week of Slack.' },
-        { label: 'Loci, the product-facing assistant', desc: 'The conversational layer users actually talk to, kept deliberately separate from the core organizational-memory engine underneath that does the real work of capturing, grounding, and citing context.' },
-        { label: 'Grounded retrieval & trust flow', desc: 'Every answer is supported by source evidence: Memory → Citation → View Original carries a user from a retrieved answer straight back to the original Slack, Gmail, or Notion source for verification.' },
-      ],
     },
     modelEval: {
       heading: 'Evaluation by construction, not by benchmark',
@@ -393,33 +421,7 @@ export const caseStudies = [
         { before: 'One-time offline eval', after: 'Continuous conflict & provenance detection (MVP 02)' },
       ],
     },
-    roadmap: [
-      {
-        stage: 'Foundation', title: 'Problem validated, product designed', period: '2026 H1', status: 'done',
-        desc: '25 structured VoC interviews scored against 4 hypotheses; read-only, zero-workflow-change integration model chosen; 40+ screens designed end-to-end in Figma before scoping engineering.',
-      },
-      {
-        stage: 'MVP 01', title: 'Organizational memory — live', period: '2026', status: 'live',
-        desc: 'Live across Slack, Gmail & Notion. Memory Explorer, Team Pulse, and Loci shipped to 40+ users in controlled adoption, with grounded retrieval and source citations. Core question: what is relevant, and where did it come from?',
-      },
-      {
-        stage: 'MVP 02', title: 'Memory Intelligence — in development', period: '2026 – 2027', status: 'active',
-        desc: 'Canonical Memory Objects, freshness, supersession, conflict detection, and provenance, scoped directly from MVP 01 pilot usage and 30+ post-launch customer conversations. Core question: what changed, what is current, why, and what evidence supports it?',
-      },
-      {
-        stage: 'Vision', title: 'Enterprise memory infrastructure', period: 'Beyond', status: 'planned',
-        desc: 'Expand from high-context Product, Engineering, and Ops teams to an organization-wide memory layer, distributed through product interfaces, APIs, and agent-access patterns like MCP, serving both people and AI agents.',
-      },
-    ],
-    scalability: {
-      heading: 'Scaling connectors, not rebuilding the core',
-      stages: [
-        { label: 'Now', title: '20+ connectors on one pattern', desc: 'Every source (Slack, Gmail, Notion today) connects the same way: a read-only OAuth listener. Adding a source is additive, not a re-architecture.' },
-        { label: 'Near-term', title: 'The real bottleneck is memory, not ingestion', desc: 'MVP 02 (Memory Intelligence) exists because the harder scaling problem isn\'t connecting more sources, it\'s tracking freshness, supersession, and conflict as the memory corpus grows.' },
-        { label: 'Long-term', title: 'From team tool to memory infrastructure', desc: 'The roadmap\'s Vision stage: expand from high-context Product, Engineering, and Ops teams to an organization-wide memory layer, distributed through product interfaces, APIs, and agent-access patterns like MCP, serving both people and AI agents.' },
-      ],
-    },
-    galleryIntro: 'A sample of the 40+ screens I designed end-to-end in Figma during the MVP 01 design phase, from first-touch marketing to the core product surface.',
+    galleryIntro: "What's in pilot: read-only, permission-aware ingestion with no exports and no manual logging; a Memory Explorer for browsing structured memories directly; a Team Pulse digest; and Loci, the conversational assistant, all grounded through a Memory → Citation → View Original trust flow. Below is a sample of the screens designed end-to-end in Figma during the MVP 01 design phase; a few are earlier iterations, labeled as such.",
     gallery: [
       { src: '/locus/locus-landing-hero.png', alt: 'Locus AI landing page', title: 'Landing page', caption: 'An earlier hero design, from before the product repositioned around the memory-layer thesis: value prop paired with a live dashboard preview.' },
       { src: '/locus/locus-welcome.png', alt: 'Locus AI welcome and sign-in screen', title: 'Welcome / sign-in', caption: 'Google OAuth sign-in, the lowest-friction entry point for a tool that needs to feel trustworthy on day one.' },
@@ -429,39 +431,58 @@ export const caseStudies = [
       { src: '/locus/locus-decision-log.png', alt: 'Locus AI decision log table', title: 'Early decision log', caption: 'An early design iteration for structured memory browsing, since evolved into Memory Explorer.' },
       { src: '/locus/locus-pulse.png', alt: 'Locus AI weekly Pulse digest', title: 'Team Pulse', caption: 'The digest surfacing organizational context and activity that shipped live in MVP 01.' },
     ],
+    successMetrics: [
+      { metric: 'Decision-filtering accuracy', target: 'Catches over 95% of real decisions', actual: 'Not measured yet' },
+      { metric: 'Extraction precision', target: 'Over 85% precise', actual: 'Not measured yet' },
+      { metric: 'Adoption', target: '40+ users joined', actual: 'Regular use not published yet' },
+    ],
+    risks: [
+      { risk: 'Wrong extraction — a task gets saved as a decision.', response: 'One model filters, a second extracts, and every answer links back to its source.' },
+      { risk: 'Privacy, given read access into Slack, Gmail, and other tools.', response: 'Read-only access, users choose which channels connect, and raw messages are deleted after 30 days.' },
+      { risk: 'People join but don\'t keep using it.', response: 'A small design-partner program with a feedback call every two weeks.' },
+    ],
     gtm: {
       heading: 'Adoption as the product decision',
       now: {
         label: 'Now',
         title: 'Pilot-led, friction-first adoption',
         items: [
-          'The zero-workflow-change, read-only integration model is the GTM strategy, not just an engineering choice: teams adopt Locus without changing how they already work, which is what makes day-one value possible.',
-          'Current motion: 40+ users in controlled adoption, B2B pilots in progress.',
-          'Implied ICP from who was actually in the room during validation: high-context Product, Engineering, and Ops teams at companies including Snowflake, Figma, Plaid, Cisco, and Ford.',
+          'The zero-workflow-change, read-only integration model is the GTM strategy, not just an engineering choice: teams adopt Locus without changing how they work.',
+          'Current motion: 40+ users have joined the pilot; B2B pilots in progress.',
         ],
       },
       next: {
         label: 'Next',
         title: 'Platform distribution',
         items: [
-          'Same Vision-stage plan as the roadmap: expand beyond direct pilots via product interfaces, APIs, and agent-access patterns like MCP, so Locus can serve both people and AI agents, not just a dashboard.',
+          'Expand beyond direct pilots via product interfaces, APIs, and agent-access patterns like MCP, so Locus can serve AI agents directly, not just a dashboard.',
         ],
       },
     },
-    results: {
-      heading: 'Where the product stands',
-      items: [
-        { before: 'Hypothesis only', after: '30+ customer conversations · 25-interview VoC study scored', label: 'Problem validation' },
-        { before: 'Concept sketch', after: '40+ hi-fi screens shipped', label: 'Product design' },
-        { before: 'Design phase', after: 'MVP 01 live · 40+ users · B2B pilots in progress', label: 'Current status' },
-        { before: 'MVP 01 shipped', after: 'MVP 02 (Memory Intelligence) scoped from pilot data', label: 'Roadmap' },
-      ],
-    },
     learnings: [
-      { title: 'Real usage reframed the problem', body: 'MVP 01 pilots and 30+ post-launch conversations showed the deeper need wasn\'t capturing decisions, it was preserving organizational memory as it changes over time. That insight, not a roadmap guess, is what shaped MVP 02.' },
+      { title: 'Get one team using it every week before adding more connectors', body: 'Joining was easier than building a habit. If I were starting over, I\'d lock in weekly usage with one team before expanding to new connectors or users.' },
+      { title: 'Real usage reframed the problem', body: 'MVP 01 pilots and follow-on conversations showed the deeper need wasn\'t capturing decisions, it was preserving organizational memory as it changes over time. That insight, not a roadmap guess, is what shaped MVP 02.' },
       { title: 'Designing the full surface first exposes gaps early', body: 'Laying out every settings screen (Capture Controls, Privacy, Connected Sources) before writing a spec forced me to answer permissioning and data-retention questions months before an engineer would have hit them.' },
-      { title: 'Read-only, zero-workflow-change integrations lower the adoption bar the most', body: 'Every VoC interview confirmed the same thing: teams will not adopt a tool that asks them to manually log anything. Designing Locus as a passive listener rather than a new inbox to check was the single highest-leverage product decision.' },
+      { title: 'Read-only, zero-workflow-change integrations lower the adoption bar the most', body: 'The VoC interviews were consistent on this: teams will not adopt a tool that asks them to manually log anything. Designing Locus as a passive listener rather than a new inbox to check was the single highest-leverage product decision.' },
       { title: 'A digest beats a dashboard nobody opens', body: 'Early concepts leaned entirely on a pull-based dashboard. Adding Team Pulse, a push-based digest, came directly from VoC feedback that people forget to check dashboards but do read a well-timed summary.' },
+    ],
+    roadmap: [
+      {
+        stage: 'Foundation', title: 'Problem validated, product designed', period: '2026 H1', status: 'done',
+        desc: '25 structured VoC interviews scored against 5 hypotheses; read-only, zero-workflow-change integration model chosen; product designed end-to-end in Figma before scoping engineering.',
+      },
+      {
+        stage: 'MVP 01', title: 'Organizational memory — in pilot', period: '2026', status: 'live',
+        desc: 'In pilot across its workplace connectors. Memory Explorer, Team Pulse, and Loci shipped to 40+ users, with grounded retrieval and source citations. Core question: what is relevant, and where did it come from?',
+      },
+      {
+        stage: 'MVP 02', title: 'Memory Intelligence — in development', period: '2026 – 2027', status: 'active',
+        desc: 'Canonical Memory Objects, freshness, supersession, conflict detection, and provenance, scoped directly from MVP 01 pilot usage. Core question: what changed, what is current, why, and what evidence supports it?',
+      },
+      {
+        stage: 'Vision', title: 'Enterprise memory infrastructure', period: 'Beyond', status: 'planned',
+        desc: 'Expand from high-context Product, Engineering, and Ops teams to an organization-wide memory layer, distributed through product interfaces, APIs, and agent-access patterns like MCP, serving both people and AI agents.',
+      },
     ],
   },
 ];

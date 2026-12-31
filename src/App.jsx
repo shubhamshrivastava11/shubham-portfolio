@@ -494,7 +494,7 @@ export default function App() {
 
               {/* Main line */}
               <motion.p {...up(0.09)} style={{ fontSize: 'clamp(1.0625rem,2.2vw,1.3125rem)', fontWeight: 700, letterSpacing: '-0.015em', color: C.text, lineHeight: 1.4, maxWidth: '480px', marginBottom: '16px' }}>
-                I build AI for work where a wrong answer costs real money.
+                I build AI with guardrails, not guesswork.
               </motion.p>
 
               {/* Bio */}

@@ -311,7 +311,7 @@ export const caseStudies = [
     slug: 'locus',
     tag: 'AI · Organizational Memory',
     company: 'Co-founder',
-    period: '2026',
+    period: 'Jul 2026 – Present',
     title: 'Locus AI: The Memory Layer for Intelligent Work',
     hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. I co-founded Locus AI, a persistent, permission-aware organizational memory layer for people and AI agents, now in pilot with a distributed team of 15+ across engineering, data science, and design.",
     accentColor: '#4F46E5',

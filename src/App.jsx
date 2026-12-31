@@ -86,7 +86,7 @@ const projects = [
     id: 'heyfurnish',
     slug: null, index: '01', tag: 'AI · Home & Lifestyle',
     title: 'HeyFurnish',
-    company: 'Product & Program Lead', period: 'May 2026 – Present',
+    company: 'Product & Program Lead', period: '2026',
     heroValue: '90s', heroLabel: 'to full design package',
     hook: 'Most furniture-buying happens room-by-room, leaving homes visually unbalanced and budgets misallocated. I designed and shipped HeyFurnish to fix this: an AI platform that simultaneously optimizes budget across furniture, lighting, décor, and storage, generating three tiered design packages in 90 seconds.',
     scope: 'Product & Program Lead · Product ownership from zero: strategy, AI architecture, and affiliate monetization · Cross-room budget allocation engine.',
@@ -169,7 +169,7 @@ const projects = [
     id: 'locus',
     slug: 'locus', index: '06', tag: 'AI · Organizational Memory',
     title: 'Locus AI',
-    company: 'Co-founder', period: '2026',
+    company: 'Co-founder', period: 'Jul 2026 – Present',
     heroValue: '40+', heroLabel: 'users have joined',
     hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. I co-founded Locus AI and lead product vision, customer research, requirements, scope, and go-to-market for a distributed team of 15+ across engineering, data science, and design; I also designed screens and built some front-end and back-end modules myself. MVP 01 is in pilot across ten workplace connectors (Slack, Gmail, Microsoft Teams, Discord, Notion, Confluence, Jira, ClickUp, Monday, and GitHub), with grounded retrieval and source citations, and 40+ users have joined. MVP 02, Memory Intelligence, is in development to track how organizational context evolves: freshness, supersession, conflict detection, and provenance.",
     scope: 'Co-founder · distributed team of 15+ across engineering, data science, and design · 40+ users have joined the pilot · ten connectors in pilot · locusaiapp.com.',
@@ -267,7 +267,7 @@ const HOW_I_WORK = [
 
 /* ── Experience & education ── */
 const timeline = [
-  { type: 'work', period: '2026 – Present', role: 'Co-founder',
+  { type: 'work', period: 'Jul 2026 – Present', role: 'Co-founder',
     org: 'Locus AI', location: 'Remote', domain: 'AI · Organizational Memory', accent: '#84CC16', brand: 'locus',
     keyResult: { value: '15+', label: 'Team members led across 5 disciplines' },
     bullets: [
@@ -275,7 +275,7 @@ const timeline = [
       'Shipped MVP 01 in pilot across ten workplace connectors (Slack, Gmail, Microsoft Teams, Discord, Notion, Confluence, Jira, ClickUp, Monday, and GitHub) with grounded retrieval and source citations; 40+ users have joined',
       'Personally designed screens and built front-end and back-end modules alongside the team; MVP 02 (Memory Intelligence) in development',
     ]},
-  { type: 'work', period: 'May 2026 – Present', role: 'Product & Program Lead',
+  { type: 'work', period: '2026', role: 'Product & Program Lead',
     org: 'HeyFurnish', location: 'Remote', domain: 'AI · Home & Lifestyle', accent: '#0F766E', brand: 'heyfurnish',
     keyResult: { value: 'Live', label: 'Web launched' },
     bullets: [

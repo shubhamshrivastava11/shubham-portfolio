@@ -478,7 +478,7 @@ export default function App() {
                   <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: C.green }}/>
                 </span>
                 <span style={{ fontSize: '0.6875rem', color: C.muted, letterSpacing: '0.08em', fontWeight: 500, textTransform: 'uppercase' }}>
-                  Open to Senior Product & Program Manager · NYC or Remote
+                  Open to Senior Product & Program Manager · Open to Relocation Across the U.S.
                 </span>
               </motion.div>
 
@@ -531,7 +531,7 @@ export default function App() {
 
               {/* Location */}
               <motion.p {...up(0.13)} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.subtle }}>
-                <MapPin size={12} style={{ color: C.purple }}/> Jersey City, NJ · Open to relocation
+                <MapPin size={12} style={{ color: C.purple }}/> Jersey City, NJ
               </motion.p>
             </div>
 

@@ -320,6 +320,7 @@ export const caseStudies = [
       { value: '40+', label: 'Users have joined' },
       { value: '10',  label: 'Connectors in pilot' },
     ],
+    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9' },
     summary: {
       problem: "Teams lose track of why decisions were made, and an AI agent trained on stale documentation inherits the same blind spot.",
       role: 'Co-founder — product vision, customer research, requirements, scope, and go-to-market, plus hands-on design and engineering.',

@@ -231,6 +231,7 @@ const FEATURED_WORK = [
     problem: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem.",
     decision: 'I co-founded Locus AI and lead product vision, customer research, scope, and go-to-market for a team of 15+.',
     result: '40+ users have joined the pilot across ten workplace connectors.',
+    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9' },
   },
 ];
 
@@ -577,7 +578,15 @@ export default function App() {
                     )}
                   </div>
                   <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.65, marginBottom: '8px' }}>{f.problem}</p>
-                  <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: '14px' }}>{f.decision}</p>
+                  <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: f.press ? '10px' : '14px' }}>{f.decision}</p>
+                  {f.press && (
+                    <a href={f.press.url} target="_blank" rel="noopener noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.blue, textDecoration: 'none', marginBottom: '14px' }}
+                      onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}
+                      onMouseLeave={e => e.currentTarget.style.textDecoration = 'none'}>
+                      Featured on {f.press.outlet}: {f.press.note} <ArrowRight size={12}/>
+                    </a>
+                  )}
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingTop: '14px', borderTop: `1px solid ${C.border}` }}>
                     <p style={{ fontSize: '0.875rem', fontWeight: 600, ...GE }}>{f.result}</p>
                     <Link to={`/case/${f.projectId}`}

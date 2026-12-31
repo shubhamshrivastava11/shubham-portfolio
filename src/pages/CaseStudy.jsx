@@ -149,6 +149,15 @@ export default function CaseStudy() {
               </div>
             ))}
           </div>
+
+          {cs.press && (
+            <a href={cs.press.url} target="_blank" rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.purple, textDecoration: 'none', marginTop: '16px' }}
+              onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}
+              onMouseLeave={e => e.currentTarget.style.textDecoration = 'none'}>
+              Featured on {cs.press.outlet}: {cs.press.note} <ChevronRight size={13}/>
+            </a>
+          )}
         </motion.div>
 
         <div style={{ height: '1px', background: 'rgba(20,18,38,0.10)', marginBottom: '48px' }}/>

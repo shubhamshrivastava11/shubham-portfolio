@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Mail, Briefcase, GraduationCap, Award, ArrowRight, Download, MapPin, Star, Pin, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { LinkedIn, GitHub, Brand } from './components/Brand';
+import { Mail, Briefcase, GraduationCap, Award, ArrowRight, Download, MapPin, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LinkedIn, Brand } from './components/Brand';
 
 /* Explicit prev/next controls for horizontal decks — horizontal scroll is
    easy to miss (no vertical-scroll muscle memory, no swipe on desktop), so
@@ -79,15 +79,6 @@ const GHOST_BG_HOVER = 'rgba(20,18,38,0.08)';
 const GRAD = 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)';
 const G = { background: GRAD, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' };
 const GE = { background: 'linear-gradient(135deg, #047857 0%, #4F46E5 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' };
-
-/* ── Rotating hero achievements ── */
-const ACHIEVEMENTS = [
-  { value: '$2.4M',  label: 'annual savings',        context: 'JAIDA · J&J invoice pipeline' },
-  { value: '97%',   label: 'submission accuracy',    context: 'Bank of China AML engine' },
-  { value: '75K',   label: 'installs from zero',     context: '9-month consumer mobile GTM' },
-  { value: '40+',   label: 'users in controlled adoption', context: 'Locus AI · MVP 01 live' },
-  { value: '30+',   label: 'customer conversations', context: 'Locus AI · memory layer thesis' },
-];
 
 /* ── Project data ── */
 const projects = [
@@ -178,20 +169,20 @@ const projects = [
     id: 'locus',
     slug: 'locus', index: '06', tag: 'AI · Organizational Memory',
     title: 'Locus AI',
-    company: 'Product & Program Lead', period: '2026',
-    heroValue: '40+', heroLabel: 'users, MVP 01 live',
-    hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. Critical workplace context is fragmented across conversations, emails, documents, teams, tools, and time. Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. MVP 01 is live across Slack, Gmail, and Notion, with grounded retrieval, source citations, and a Memory Explorer, now in controlled adoption with 40+ users across 20+ workplace connectors. MVP 02, Memory Intelligence, is in development to track how organizational context evolves: freshness, supersession, conflict detection, and provenance. Validated through 30+ customer conversations and a full product designed end-to-end in Figma while leading a 15+ person team.",
-    scope: 'Product & Program Lead · leading a distributed team of 15+ · 30+ customer conversations · 40+ users in controlled adoption · 20+ connectors · 40+ screens designed in Figma · live at locusaiapp.com.',
-    aiNote: 'Grounded retrieval with source citations, every answer traced through a Memory → Citation → View Original trust flow back to its source in Slack, Gmail, or Notion. MVP 02 adds Canonical Memory Objects to track how that memory changes over time.',
+    company: 'Co-founder', period: '2026',
+    heroValue: '40+', heroLabel: 'users have joined',
+    hook: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem. Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. I co-founded Locus AI and lead product vision, customer research, requirements, scope, and go-to-market for a distributed team of 15+ across engineering, data science, and design; I also designed screens and built some front-end and back-end modules myself. MVP 01 is in pilot across ten workplace connectors (Slack, Gmail, Microsoft Teams, Discord, Notion, Confluence, Jira, ClickUp, Monday, and GitHub), with grounded retrieval and source citations, and 40+ users have joined. MVP 02, Memory Intelligence, is in development to track how organizational context evolves: freshness, supersession, conflict detection, and provenance.",
+    scope: 'Co-founder · distributed team of 15+ across engineering, data science, and design · 40+ users have joined the pilot · ten connectors in pilot · locusaiapp.com.',
+    aiNote: 'Grounded retrieval with source citations, every answer traced through a Memory → Citation → View Original trust flow back to its source. MVP 02 adds Canonical Memory Objects to track how that memory changes over time.',
     metrics: [
-      { value: '30+', label: 'Customer conversations' },
-      { value: '40+', label: 'Users in controlled adoption' },
-      { value: '20+', label: 'Workplace connectors' },
+      { value: '15+', label: 'Team members led' },
+      { value: '40+', label: 'Users have joined' },
+      { value: '10',  label: 'Connectors in pilot' },
     ],
     tags: ['Claude API', 'MCP', 'FastAPI', 'Slack API', 'Gmail API', 'Notion API', 'RAG'],
     url: 'https://locusaiapp.com',
     filters: ['0→1', 'AI-heavy', 'Consumer'],
-    badges: [{ label: '● MVP 01 Live · Early-Access Pilots', color: '#047857' }, { label: '◇ 40+ Screens in Figma', color: '#7C3AED' }],
+    badges: [{ label: '● MVP 01 · In Pilot', color: '#047857' }],
     designPreview: {
       hero: '/locus/locus-landing-hero.png',
       heroAlt: 'Locus AI landing page: hero and product dashboard',
@@ -222,137 +213,65 @@ const projects = [
 ];
 
 /* ── Work section structure ── */
-const HIGHLIGHTS = [
-  { label: '40+ screens designed end-to-end in Figma for Locus AI, the flagship product I lead a 15+ person team to build', anchor: '#locus' },
-  { label: '$75M+ AI & digital transformation portfolio managed across 6 enterprise initiatives spanning GTS & GFS (J&J)', projectId: 'jj-ai-invoice' },
-  { label: '$2.4M annual savings: JAIDA AI Invoice Pipeline & Cloud Migration (J&J)', projectId: 'jj-ai-invoice' },
-  { label: '$50M+ transaction volume on day one: AML Compliance Engine (Bank of China)', projectId: 'cygnus-aml' },
-  { label: '0 → 75K installs in 9 months: Consumer Mobile App (Digital iTechnology)', projectId: 'digital-i-mobile' },
-];
-
-const FILTER_TABS = ['All', 'Enterprise AI', '0→1', 'Consumer', 'AI-heavy'];
-
-const LOCUS_SPOTLIGHT_STATS = [
-  { value: '40+', label: 'Users in controlled adoption' },
-  { value: '30+', label: 'Customer conversations' },
-  { value: '20+', label: 'Workplace connectors' },
-  { value: '40+', label: 'Screens designed' },
-];
-
-/* MVP 01 / MVP 02 — interactive breakdown, driven by the spotlight tab toggle */
-const LOCUS_MVPS = [
+const FEATURED_WORK = [
   {
-    key: 'mvp01', label: 'MVP 01 · Live', color: '#047857', live: true,
-    body: (
-      <>Slack, Gmail &amp; Notion memory · Memory Explorer · Team Pulse · <strong style={{ color: '#14121F', fontWeight: 600 }}>Loci</strong> (product-facing assistant) · grounded citations back to source</>
-    ),
+    projectId: 'jj-ai-invoice', name: 'AI Invoice Pipeline & Cloud Migration', industry: 'MedTech · Enterprise AI',
+    problem: "J&J's invoice processing ran on decade-old SAP infrastructure: siloed across four global regions, manual at scale, and accumulating compliance risk.",
+    decision: 'I led a global SAP S/4HANA → AWS modernization and shipped an enterprise AI platform built on LLMs, RAG, and NLP.',
+    result: '$2.4M+ saved a year, invoice extraction errors down from 12% to under 2%.',
   },
   {
-    key: 'mvp02', label: 'MVP 02 · In development', color: '#7C3AED', live: false,
-    body: 'Memory Intelligence: freshness, supersession, conflict detection & provenance across Canonical Memory Objects',
+    projectId: 'cygnus-aml', name: 'AML & ISO 20022 Compliance Engine', industry: 'FinTech · Regulatory Reporting',
+    problem: 'No existing product, a hard regulatory deadline, and a global bank needing ISO 20022 + AML compliance from zero.',
+    decision: 'I led the full lifecycle in 8 weeks: discovery, three rounds of usability testing with compliance officers, a prioritized roadmap, and shipping to production.',
+    result: 'Filing success up from ~85% to ~97%.',
+  },
+  {
+    projectId: 'locus', name: 'Locus AI', industry: 'AI · Organizational Memory',
+    problem: "Enterprise AI doesn't just have a retrieval problem, it has a memory and context-continuity problem.",
+    decision: 'I co-founded Locus AI and lead product vision, customer research, scope, and go-to-market for a team of 15+.',
+    result: '40+ users have joined the pilot across ten workplace connectors.',
   },
 ];
 
-/* Condensed roadmap stepper — mirrors the full timeline on /case/locus#roadmap,
-   same status colors (done/live/active/planned) for visual continuity */
-const LOCUS_ROADMAP = [
-  { key: 'foundation', label: 'Foundation', status: 'done',    color: '#0F766E' },
-  { key: 'mvp01',       label: 'MVP 01',     status: 'live',    color: '#047857' },
-  { key: 'mvp02',       label: 'MVP 02',     status: 'active',  color: '#7C3AED' },
-  { key: 'vision',      label: 'Vision',     status: 'planned', color: '#6B6775' },
+const MORE_WORK = [
+  {
+    projectId: 'deloitte-compliance', name: 'State Education Compliance Platform', industry: 'GovTech · Compliance SaaS',
+    sentence: 'Built the UAT process from scratch for a 15+ agency state compliance platform with an 8-week launch deadline.',
+    result: '50+ critical defects caught before launch; MTTR cut from 4 days to 1.6.',
+  },
+  {
+    projectId: 'digital-i-mobile', name: 'Mobile App: 0 to 75K Users', industry: 'D2C · Consumer Mobile',
+    sentence: 'Diagnosed a broken onboarding funnel and ran five sequential A/B tests to fix it.',
+    result: 'Onboarding completion up 33 points (41% → 74%); installs to 75K.',
+  },
+  {
+    projectId: 'heyfurnish', name: 'HeyFurnish', industry: 'AI · Home & Lifestyle',
+    sentence: 'Designed and shipped an AI platform that optimizes budget across furniture, lighting, décor, and storage into three tiered design packages.',
+    result: '90 seconds to a full design package, live at heyfurnish.com.',
+  },
+  {
+    projectId: 'ai-job-copilot', name: 'AI Job Co-pilot', industry: 'AI · Productivity',
+    sentence: 'Built an end-to-end tool for ATS keyword analysis, resume tailoring, and cover letter generation in one evening.',
+    result: '80%+ time saved per application.',
+  },
 ];
 
-/* Agent-flow diagram for the Locus spotlight's "How it works" tab — animates
-   the real MVP 01 trust flow already described in copy: sources feed the
-   memory layer, which answers with a citation back to the original source. */
-const FLOW_STEPS = [
-  { key: 'slack',    label: 'Slack',    brand: 'slack',  color: '#4A154B', caption: 'Reading Slack — read-only, no exports' },
-  { key: 'gmail',    label: 'Gmail',    brand: 'gmail',  color: '#EA4335', caption: 'Reading Gmail — read-only, no exports' },
-  { key: 'notion',   label: 'Notion',   brand: 'notion', color: '#7C3AED', caption: 'Reading Notion — read-only, no exports' },
-  { key: 'memory',   label: 'Memory',   brand: null,     color: '#4F46E5', caption: "Routed into Locus AI's organizational memory layer" },
-  { key: 'citation', label: 'Citation', brand: null,     color: '#047857', caption: 'Grounded answer, cited back to its original source' },
+const HOW_I_WORK = [
+  { title: 'Decide what the AI should not do', proof: 'J&J: any extracted field below a confidence threshold is flagged for a human, never auto-populated.' },
+  { title: 'Cut scope before cutting quality', proof: 'The bank platform: KYC onboarding and audit trail were explicitly out-of-scoped for v2, in writing, before engineering started.' },
+  { title: 'Roll out in phases', proof: 'J&J: the AWS migration started with the smallest region as a canary before the full four-region cutover.' },
 ];
-
-function LocusFlowDiagram() {
-  const [step, setStep] = useState(0);
-  const pausedRef = useRef(false);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (!pausedRef.current) setStep(i => (i + 1) % FLOW_STEPS.length);
-    }, 2500);
-    return () => clearInterval(t);
-  }, []);
-
-  const handlePick = i => {
-    setStep(i);
-    pausedRef.current = true;
-  };
-
-  return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-        {FLOW_STEPS.map((s, i) => {
-          const active = i === step;
-          const done = i < step;
-          return (
-            <div key={s.key} style={{ display: 'flex', alignItems: 'center', flex: i < FLOW_STEPS.length - 1 ? 1 : '0 0 auto' }}>
-              <button type="button" onClick={() => handlePick(i)} aria-label={`Show step: ${s.label}`} aria-pressed={active}
-                style={{
-                  flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-                  background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                }}>
-                <span style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  width: active ? '34px' : '26px', height: active ? '34px' : '26px', borderRadius: '50%',
-                  background: active || done ? s.color : '#FFFFFF',
-                  border: `2px solid ${s.color}`,
-                  transition: 'width 0.25s, height 0.25s, background 0.25s',
-                  boxShadow: active ? `0 0 0 4px ${s.color}22` : 'none',
-                }}>
-                  {s.brand ? <Brand id={s.brand} size={active ? 16 : 13}/> : <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: active || done ? '#fff' : s.color }}/>}
-                </span>
-                <span style={{ fontSize: '0.5625rem', fontWeight: 700, color: active ? s.color : C.subtle, textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>{s.label}</span>
-              </button>
-              {i < FLOW_STEPS.length - 1 && (
-                <div style={{ position: 'relative', flex: 1, height: '2px', minWidth: '12px', marginBottom: '16px', background: C.border, overflow: 'hidden', borderRadius: '2px' }}>
-                  {!reduceMotion && i === step && (
-                    <motion.span
-                      initial={{ left: '-20%' }} animate={{ left: '100%' }}
-                      transition={{ duration: 0.9, ease: [0.4, 0, 0.6, 1] }}
-                      style={{ position: 'absolute', top: '-2px', width: '10px', height: '6px', borderRadius: '3px', background: s.color }}
-                    />
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ minHeight: '34px', marginTop: '14px' }}>
-        <AnimatePresence mode="wait">
-          <motion.p key={step}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : -6 }}
-            transition={{ duration: 0.25 }}
-            style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6, textAlign: 'center' }}>
-            {FLOW_STEPS[step].caption}
-          </motion.p>
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
 
 /* ── Experience & education ── */
 const timeline = [
-  { type: 'work', period: '2026 – Present', role: 'Product & Program Lead',
+  { type: 'work', period: '2026 – Present', role: 'Co-founder',
     org: 'Locus AI', location: 'Remote', domain: 'AI · Organizational Memory', accent: '#84CC16', brand: 'locus',
     keyResult: { value: '15+', label: 'Team members led across 5 disciplines' },
     bullets: [
-      'Lead a globally distributed team of 15+ across backend engineering, frontend engineering, data science, UI/UX, and product, building a persistent, permission-aware organizational memory layer for people and AI agents',
-      'Shipped MVP 01 live across Slack, Gmail, and Notion with grounded retrieval and source citations, now in controlled adoption with 40+ users and B2B pilots in progress; MVP 02 (Memory Intelligence) in development',
-      'Conducted 30+ customer conversations and personally designed 40+ high-fidelity screens end-to-end in Figma before scoping engineering',
+      'Lead product vision, customer research, requirements, scope, and go-to-market for a distributed team of 15+ across backend engineering, frontend engineering, data science, and design, building a persistent, permission-aware organizational memory layer for people and AI agents',
+      'Shipped MVP 01 in pilot across ten workplace connectors (Slack, Gmail, Microsoft Teams, Discord, Notion, Confluence, Jira, ClickUp, Monday, and GitHub) with grounded retrieval and source citations; 40+ users have joined',
+      'Personally designed screens and built front-end and back-end modules alongside the team; MVP 02 (Memory Intelligence) in development',
     ]},
   { type: 'work', period: 'May 2026 – Present', role: 'Product & Program Lead',
     org: 'HeyFurnish', location: 'Remote', domain: 'AI · Home & Lifestyle', accent: '#0F766E', brand: 'heyfurnish',
@@ -370,7 +289,7 @@ const timeline = [
       'Own the AI invoice platform, built on LLMs, RAG, and NLP, reclaiming 400+ analyst hours/month while cutting invoice extraction errors from 12% to <2% through enterprise AI guardrails',
       'Defined product vision, strategy, and OKRs for a supplier-onboarding workstream, improving onboarding efficiency by ~25% through customer discovery and data-driven prioritization',
     ]},
-  { type: 'work', period: 'Apr – Oct 2025', role: 'Product & Program Manager, Government Compliance',
+  { type: 'work', period: 'Apr – Oct 2025', role: 'Product & Program Manager (Contract)',
     org: 'Deloitte Consulting', location: 'Jersey City, NJ', domain: 'GovTech · Compliance SaaS', accent: '#047857', brand: 'deloitte',
     keyResult: { value: '50+', label: 'Critical defects caught pre-launch' },
     bullets: [
@@ -378,7 +297,7 @@ const timeline = [
       'Applied AI text clustering to 1,200+ backlog items in a single session, separating high-signal from noise before sprint planning without tooling spend',
       'Rebuilt the QA-to-Engineering handoff: defined runbooks and escalation paths that cut decision latency without adding headcount',
     ]},
-  { type: 'work', period: 'Jan – Mar 2025', role: 'Product & Program Manager, AML & Regulatory Compliance',
+  { type: 'work', period: 'Jan – Mar 2025', role: 'Product & Program Manager',
     org: 'Cygnus Compliance', location: 'New York, NY', domain: 'FinTech · Regulatory Reporting', accent: '#B45309', brand: 'cygnus',
     keyResult: { value: '$50M+', label: 'Transaction volume on day one' },
     bullets: [
@@ -386,7 +305,7 @@ const timeline = [
       'Translated PCI-DSS, AML/KYC, and ISO 20022 requirements into a phased delivery plan that reached production in 8 weeks from kickoff',
       'Used post-launch VoC data to identify the top escalation drivers and eliminate them within 2 sprint cycles, cutting ticket volume by 60%',
     ]},
-  { type: 'work', period: 'Mar – Dec 2024', role: 'Product & Program Manager, Consumer Mobile App',
+  { type: 'work', period: 'Mar – Dec 2024', role: 'Product & Program Manager (Contract)',
     org: 'Digital iTechnology', location: 'Austin, TX', domain: 'D2C · Consumer Mobile', accent: '#BE123C', brand: 'digitalitech',
     keyResult: { value: '75K', label: 'Installs from zero in 9 months' },
     bullets: [
@@ -394,7 +313,7 @@ const timeline = [
       'Built a behavioral segmentation framework (activation, high-churn, re-engagement cohorts) enabling targeted in-app and push campaigns at scale via Mixpanel',
       'Led GTM strategy and channel mix decisions, defining launch sequencing and KPIs that drove 40% DAU/MAU in Q1 post-launch',
     ]},
-  { type: 'work', period: 'Jun – Sep 2023', role: 'Summer Intern, Digital Investment Platform',
+  { type: 'work', period: 'Jun – Sep 2023', role: 'Product & Program Management Intern',
     org: 'Openlogix (K2 Partnering Solutions)', location: 'Bloomfield Hills, MI', domain: 'FinTech · WealthTech', accent: '#0369A1', brand: 'openlogix',
     keyResult: { value: '$2.5M', label: 'AUM secured at pilot launch' },
     bullets: [
@@ -403,7 +322,7 @@ const timeline = [
     ]},
   { type: 'edu', period: 'Jan 2022 – Dec 2023', role: 'M.S. Information Technology Management',
     org: 'Oakland University', location: 'Michigan, USA', domain: 'Graduate Studies', brand: 'oakland', bullets: [] },
-  { type: 'work', period: 'Jan 2018 – Nov 2021', role: 'SDE / Product & Program Roles',
+  { type: 'work', period: 'Jan 2018 – Nov 2021', role: 'Product & Program Manager',
     org: 'Worldsoft Technologies', location: 'Bhopal, India', domain: 'FinTech · Retail Banking', accent: '#4F46E5', brand: 'worldsoft',
     keyResult: { value: '31%', label: 'Account activation lift across 30K+ users' },
     bullets: [
@@ -427,58 +346,16 @@ const SKILL_BRAND = {
   AWS: 'aws', 'Azure DevOps': 'azuredevops', SAP: 'sap', Jira: 'jira', Figma: 'figma', Productboard: 'productboard', Miro: 'miro', Notion: 'notion',
 };
 
-/* Same idea for project tech tags */
-const TAG_BRAND = {
-  AWS: 'aws', 'React Native': 'react', 'Python ML': 'python', Python: 'python',
-  'Claude API': 'claude', FastAPI: 'fastapi', 'Slack API': 'slack', 'Notion API': 'notion', 'Gmail API': 'gmail',
-};
-
 const skills = [
-  { group: 'Program Leadership', items: ['Cross-functional Program Delivery', 'Portfolio Governance', 'Risk & Dependency Management', 'Stakeholder Alignment', 'Resource & Capacity Planning'] },
-  { group: 'AI & ML',           items: ['LLMs', 'RAG', 'NLP', 'Prompt Engineering', 'Anomaly Detection', 'GenAI', 'ML Evaluation'] },
-  { group: 'Product',           items: ['PRD Authoring', 'Roadmapping', 'OKRs', 'A/B Testing', 'Cohort Analysis', 'ICE/RICE', 'UAT', 'GTM Strategy', 'User Research'] },
-  { group: 'Data & Analytics',  items: ['SQL', 'Python', 'Power BI', 'Tableau', 'Amplitude', 'Mixpanel', 'Data Governance'] },
-  { group: 'Platforms & Tools', items: ['AWS', 'Azure DevOps', 'SAP', 'REST APIs', 'Jira', 'Figma', 'Productboard', 'Miro', 'Notion'] },
+  { group: 'Product',   items: ['Product Strategy', '0→1 Product Development', 'Roadmapping', 'Product Discovery', 'Customer Research', 'Prioritization', 'A/B Testing', 'GTM Strategy'] },
+  { group: 'Program',   items: ['Cross-functional Program Delivery', 'Portfolio Governance', 'Risk & Dependency Management', 'Stakeholder Management', 'UAT & Release Management', 'Agile/Scrum', 'Resource & Capacity Planning'] },
+  { group: 'AI & Data', items: ['LLMs', 'RAG', 'NLP', 'AI Evals', 'Hallucination Guardrails', 'Python', 'SQL', 'Power BI'] },
 ];
 
-/* Curated to what's relevant/impactful for a Senior AI PM search — dropped
-   redundant tiers (5x Workato Automation Pro I–III), duplicate intro
-   courses, and credentials unrelated to the pitch (IELTS, YouTube Music,
-   Apple Search Ads, Dreamforce attendance, WES degree-equivalency). */
 const CERTIFICATIONS = [
-  {
-    group: 'AI & GenAI',
-    items: [
-      { name: 'AI For Everyone', issuer: 'DeepLearning.AI', brand: 'deeplearningai', date: 'May 2026' },
-      { name: 'Artificial Intelligence Micro-Certification (AIC)™', issuer: 'Product School', brand: 'productschool', date: 'Sep 2024' },
-      { name: 'Responsible AI: Applying AI Principles with Google Cloud', issuer: 'Google', brand: 'google', date: 'Apr 2024' },
-    ],
-  },
-  {
-    group: 'Product & Agile',
-    items: [
-      { name: 'Certified Scrum Master (CSM)', issuer: 'Scrum Alliance', brand: 'scrumalliance', date: 'Mar 2025', expires: 'Mar 2027' },
-      { name: 'Certified Scrum Product Owner (CSPO)', issuer: 'Scrum Alliance', brand: 'scrumalliance', date: 'Mar 2025', expires: 'Mar 2027' },
-      { name: 'Product Discovery Certification', issuer: 'Pendo.io', brand: 'pendo', date: 'Mar 2025' },
-      { name: 'Fundamentals of Agile Project Management', issuer: 'Project Management Institute', brand: 'pmi', date: 'Mar 2025' },
-      { name: 'Technical Product Management', issuer: 'Project Management Institute', brand: 'pmi', date: 'Mar 2024' },
-      { name: 'Product Analytics Micro-Certification (PAC)™', issuer: 'Product School', brand: 'productschool', date: 'Oct 2024' },
-    ],
-  },
-  {
-    group: 'Cloud & Data',
-    items: [
-      { name: 'Advanced Google Analytics', issuer: 'Google', brand: 'google', date: 'Apr 2024', expires: 'Apr 2027' },
-      { name: 'Academy Accreditation: Databricks Lakehouse Fundamentals', issuer: 'Databricks', brand: 'databricks', date: 'May 2024' },
-      { name: 'Google Cloud Foundations', issuer: 'LinkedIn', brand: 'linkedin', date: 'Apr 2024' },
-    ],
-  },
-  {
-    group: 'Recognition',
-    items: [
-      { name: 'Honored Listee', issuer: "Marquis Who's Who", brand: 'marquis', date: 'Mar 2025', expires: 'Dec 2029' },
-    ],
-  },
+  { name: 'AI For Everyone', issuer: 'DeepLearning.AI', brand: 'deeplearningai', date: 'May 2026' },
+  { name: 'Certified Scrum Master (CSM)', issuer: 'Scrum Alliance', brand: 'scrumalliance', date: 'Mar 2025', expires: 'Mar 2027' },
+  { name: 'Certified Scrum Product Owner (CSPO)', issuer: 'Scrum Alliance', brand: 'scrumalliance', date: 'Mar 2025', expires: 'Mar 2027' },
 ];
 
 const TESTIMONIALS = [
@@ -506,6 +383,7 @@ const TESTIMONIALS = [
     relationship: 'Worked together on the same team',
     date: 'April 2024',
     accent: '#7C3AED',
+    more: true,
   },
   {
     quote: 'I had the pleasure of working with Shubham at Openlogix, where he impressed me with his technical expertise, problem-solving skills, and dedication to delivering high-quality solutions. Shubham is a skilled software engineer with a strong understanding of backend development. He is a great team player who communicates effectively and is always eager to learn and take on new challenges.',
@@ -514,6 +392,7 @@ const TESTIMONIALS = [
     relationship: 'Managed Shubham directly at Openlogix',
     date: 'April 2024',
     accent: '#0369A1',
+    more: true,
   },
   {
     quote: "I watched Shubham take Locus AI from an ambitious idea to a working product with real users. He conducted dozens of customer interviews to validate the need, then stepped into founder-level ownership, leading a cross-functional team of 15+ across product, design, engineering, and AI. What stood out most was his leadership: when delivery challenges arose, he met people one-on-one to understand what was blocking them rather than just pushing the schedule — pairing urgency with real empathy. His engineering background let him go deep on APIs, embeddings, vector search, and privacy, while never losing sight of the customer. I recommend him for product leadership roles where someone needs to turn an uncertain idea into a real product.",
@@ -539,32 +418,6 @@ const hoverGhost = {
   onMouseLeave: e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; e.currentTarget.style.background = GHOST_BG; e.currentTarget.style.transform = ''; },
 };
 
-/* ── Count-up number: animates 0 → target once its parent scrolls into view ── */
-function CountUp({ value, duration = 1.1 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const match = /^([\d.]+)(.*)$/.exec(value);
-  const [display, setDisplay] = useState(match ? '0' : value);
-
-  useEffect(() => {
-    if (!inView || !match) return;
-    const target = parseFloat(match[1]);
-    const decimals = match[1].includes('.') ? 1 : 0;
-    let raf, start;
-    const step = ts => {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / (duration * 1000), 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay((target * eased).toFixed(decimals));
-      if (progress < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView]);
-
-  return <span ref={ref}>{display}{match ? match[2] : ''}</span>;
-}
-
 /* ── Section header ── */
 const SH = ({ eyebrow, title }) => (
   <div style={{ marginBottom: '36px' }}>
@@ -576,26 +429,9 @@ const SH = ({ eyebrow, title }) => (
 /* ─────────────────────────────────────────── */
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [selectedProject, setSelectedProject] = useState('heyfurnish');
   const [selectedRole, setSelectedRole] = useState(0);
-  const workDeckRef = useRef(null);
+  const [showAllTestimonials, setShowAllTestimonials] = useState(false);
   const expDeckRef = useRef(null);
-  const [achIdx, setAchIdx] = useState(0);
-  const [locusTab, setLocusTab] = useState(0);
-  const [locusView, setLocusView] = useState('product');
-
-  useEffect(() => {
-    const t = setInterval(() => setAchIdx(i => (i + 1) % ACHIEVEMENTS.length), 3000);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    const t = setInterval(() => setLocusTab(i => (i + 1) % LOCUS_MVPS.length), 5000);
-    return () => clearInterval(t);
-  }, []);
-
-  const ach = ACHIEVEMENTS[achIdx];
 
   return (
     <div style={{ background: C.bg, color: C.text }}>
@@ -604,15 +440,15 @@ export default function App() {
       <header className="nav-blur" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50 }}>
         <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 28px', height: '52px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <nav className="hidden md:flex items-center gap-8">
-            {[['Locus AI', '#locus'], ['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills'], ['Testimonials', '#testimonials']].map(([l, h]) => (
+            {[['Work', '#work'], ['Experience', '#experience'], ['About', '#about'], ['Contact', '#contact']].map(([l, h]) => (
               <a key={l} href={h} className="nav-link" style={{ fontSize: '0.875rem', fontWeight: 500 }}>{l}</a>
             ))}
           </nav>
-          <a href="mailto:shrivastavashubham213@gmail.com"
+          <a href="/resume.pdf" target="_blank" rel="noreferrer"
             style={{ marginLeft: 'auto', fontSize: '0.875rem', fontWeight: 600, color: '#fff', background: GRAD, padding: '8px 20px', borderRadius: '980px', boxShadow: '0 4px 20px rgba(124,58,237,0.35)', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s' }}
             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(124,58,237,0.55)'; }}
             onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,58,237,0.35)'; }}>
-            Hire Me
+            Resume
           </a>
         </div>
       </header>
@@ -646,43 +482,18 @@ export default function App() {
 
               {/* Title */}
               <motion.p {...up(0.07)} style={{ fontSize: 'clamp(1rem,2vw,1.25rem)', fontWeight: 600, letterSpacing: '-0.01em', marginBottom: '16px' }}>
-                <span style={G}>Product & Program Leader</span>
-                <span style={{ color: C.subtle }}> · Enterprise & Consumer</span>
+                <span style={G}>AI Product Manager and Program Lead</span>
               </motion.p>
 
-              {/* Rotating achievement ticker */}
-              <motion.div {...up(0.09)} style={{ marginBottom: '20px', height: '36px', display: 'flex', alignItems: 'center' }}>
-                <AnimatePresence mode="wait">
-                  <motion.div key={achIdx}
-                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(4,120,87,0.08)', border: '1px solid rgba(4,120,87,0.2)', borderRadius: '980px', padding: '5px 12px' }}>
-                    <span style={{ fontSize: '0.9375rem', fontWeight: 800, ...GE }}>{ach.value}</span>
-                    <span style={{ fontSize: '0.75rem', color: C.muted }}>{ach.label}</span>
-                    <span style={{ width: '1px', height: '10px', background: C.border }}/>
-                    <span style={{ fontSize: '0.6875rem', color: C.subtle }}>{ach.context}</span>
-                  </motion.div>
-                </AnimatePresence>
-              </motion.div>
+              {/* Main line */}
+              <motion.p {...up(0.09)} style={{ fontSize: 'clamp(1.0625rem,2.2vw,1.3125rem)', fontWeight: 700, letterSpacing: '-0.015em', color: C.text, lineHeight: 1.4, maxWidth: '480px', marginBottom: '16px' }}>
+                I build AI for work where a wrong answer costs real money.
+              </motion.p>
 
               {/* Bio */}
-              <motion.p {...up(0.1)} style={{ fontSize: '0.9375rem', color: C.muted, maxWidth: '480px', marginBottom: '18px', lineHeight: 1.75 }}>
-                I ship AI-native products in regulated domains, build 0→1 bets that find product-market fit, and orchestrate multi-initiative programs across cross-functional, global teams. From building Locus AI and HeyFurnish from scratch to leading a $75M+ AI portfolio at J&J, I lead with discovery, move fast with data, and own outcomes end-to-end.
+              <motion.p {...up(0.1)} style={{ fontSize: '0.9375rem', color: C.muted, maxWidth: '480px', marginBottom: '28px', lineHeight: 1.75 }}>
+                I lead an AI invoice program at Johnson & Johnson across four regions, and I co-founded Locus AI. Before that, I launched an anti-money-laundering platform for a global bank in 8 weeks.
               </motion.p>
-
-              {/* Where I'm best leveraged */}
-              <motion.div {...up(0.115)} style={{ marginBottom: '28px', paddingLeft: '12px', borderLeft: `2px solid rgba(124,58,237,0.3)` }}>
-                <p style={{ fontSize: '0.625rem', color: C.subtle, fontWeight: 600, marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Where I'm best leveraged</p>
-                <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>
-                  <span style={{ color: C.blue }}>FinTech · MedTech · GovTech</span>
-                  <span style={{ color: C.subtle }}> &nbsp;·&nbsp; </span>
-                  <span style={{ color: C.purple }}>0→1 consumer products</span>
-                  <span style={{ color: C.subtle }}> &nbsp;·&nbsp; </span>
-                  <span style={{ color: C.emerald }}>Regulated enterprise systems</span>
-                  <span style={{ color: C.subtle }}> &nbsp;·&nbsp; </span>
-                  <span style={{ color: C.gold }}>Cross-functional program delivery</span>
-                </p>
-              </motion.div>
 
               {/* CTAs */}
               <motion.div {...up(0.12)} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '18px' }}>
@@ -690,7 +501,7 @@ export default function App() {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: GRAD, color: '#fff', padding: '10px 22px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 600, boxShadow: '0 4px 20px rgba(124,58,237,0.32)', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s' }}
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(124,58,237,0.5)'; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,58,237,0.32)'; }}>
-                  See My Work <ArrowRight size={15}/>
+                  See my work <ArrowRight size={15}/>
                 </a>
                 <a href="/resume.pdf" target="_blank" rel="noreferrer"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(20,18,38,0.045)', color: C.muted, border: `1px solid ${C.border}`, padding: '10px 22px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 500, textDecoration: 'none', transition: 'color 0.15s, border-color 0.15s, transform 0.15s' }}
@@ -702,12 +513,6 @@ export default function App() {
                   onMouseEnter={e => { e.currentTarget.style.color = C.purple; e.currentTarget.style.borderColor = 'rgba(124,58,237,0.4)'; }}
                   onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; }}>
                   <LinkedIn/>
-                </a>
-                <a href="https://github.com/shubhamshrivastava11" target="_blank" rel="noreferrer" aria-label="GitHub"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(20,18,38,0.045)', color: C.muted, border: `1px solid ${C.border}`, padding: '10px 16px', borderRadius: '980px', textDecoration: 'none', transition: 'color 0.15s, border-color 0.15s' }}
-                  onMouseEnter={e => { e.currentTarget.style.color = C.text; e.currentTarget.style.borderColor = 'rgba(20,18,38,0.25)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; }}>
-                  <GitHub/>
                 </a>
               </motion.div>
 
@@ -730,16 +535,16 @@ export default function App() {
 
           </div>{/* end two-col */}
 
-          {/* Stats strip — full width below both columns */}
+          {/* Proof strip — full width below both columns, real values, no count-up */}
           <motion.div {...up(0.2)} style={{ margin: '52px 0 0', padding: '28px 0 52px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px', borderTop: `1px solid ${C.border}` }}>
             {[
-              { value: '$75M+', label: 'AI portfolio led', sub: 'GTS & GFS, J&J' },
-              { value: '75K',   label: 'App installs',   sub: 'from zero in 9 mo' },
-              { value: '97%',   label: 'Accuracy',       sub: 'AML compliance' },
-              { value: '8+',    label: 'Years',          sub: 'PM experience' },
+              { value: '$2.4M+',       label: 'saved a year',          sub: 'AI invoice program' },
+              { value: '8 weeks',      label: 'to launch',             sub: 'bank compliance platform' },
+              { value: '~41% → ~74%',  label: 'onboarding completion', sub: 'mobile app' },
+              { value: '40+',          label: 'users have joined',     sub: 'Locus AI pilot' },
             ].map((s, i) => (
               <div key={i}>
-                <p style={{ fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1, ...GE }}>{s.value}</p>
+                <p style={{ fontSize: 'clamp(1.5rem,3vw,2.0625rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, ...GE }}>{s.value}</p>
                 <p style={{ fontSize: '0.8125rem', color: C.muted, fontWeight: 500, marginTop: '4px' }}>{s.label}</p>
                 <p style={{ fontSize: '0.6875rem', color: C.subtle, marginTop: '2px' }}>{s.sub}</p>
               </div>
@@ -748,208 +553,6 @@ export default function App() {
 
         </div>
       </section>
-
-      {/* ── LOCUS SPOTLIGHT ── */}
-      <section id="locus" style={{ padding: '8px 0 64px', background: C.bg }}>
-        <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px' }}>
-          <motion.div {...up(0)}
-            style={{
-              position: 'relative',
-              borderRadius: '28px',
-              padding: 'clamp(28px,4vw,52px)',
-              background: `linear-gradient(175deg, ${C.surface} 0%, #FFFFFF 65%)`,
-              border: '1px solid rgba(124,58,237,0.16)',
-              boxShadow: '0 24px 64px rgba(20,18,38,0.08), 0 4px 20px rgba(124,58,237,0.06)',
-              overflow: 'hidden',
-            }}>
-            {/* Lime glow — the one nod to Locus's own brand, kept local to this section */}
-            <div style={{ position: 'absolute', top: '-140px', right: '-120px', width: '340px', height: '340px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(132,204,22,0.22) 0%, transparent 70%)', pointerEvents: 'none' }}/>
-
-            {/* Eyebrow */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '18px', position: 'relative' }}>
-              <Pin size={13} style={{ color: C.purple }} strokeWidth={2.5}/>
-              <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: C.purple, textTransform: 'uppercase', letterSpacing: '0.14em' }}>
-                Locus AI · Flagship Product · Pinned
-              </span>
-            </div>
-
-            <div className="flex flex-col-reverse gap-10 lg:flex-row lg:items-center lg:gap-14" style={{ position: 'relative' }}>
-
-              {/* ── LEFT: story ── */}
-              <div style={{ flex: '1 1 380px' }}>
-                <h2 style={{ fontSize: 'clamp(1.75rem,3.4vw,2.75rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, color: C.text, marginBottom: '16px' }}>
-                  The <span style={G}>memory layer</span> for intelligent work.
-                </h2>
-                <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.75, marginBottom: '20px', maxWidth: '480px' }}>
-                  Locus AI is a persistent, permission-aware organizational memory layer for both people and AI agents. As Product & Program Lead, I lead a distributed team of 15+ across engineering, data science, and design, own product strategy and GTM, and personally designed 40+ screens end-to-end in Figma before scoping engineering.
-                </p>
-
-                {/* MVP 01 / MVP 02 — interactive toggle, auto-rotates every 5s */}
-                <div style={{ marginBottom: '24px' }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-                    {LOCUS_MVPS.map((mvp, i) => {
-                      const activeTab = locusTab === i;
-                      return (
-                        <button key={mvp.key} onClick={() => setLocusTab(i)} aria-pressed={activeTab} type="button"
-                          style={{
-                            display: 'inline-flex', alignItems: 'center', gap: '7px',
-                            fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
-                            padding: '7px 14px', borderRadius: '980px', cursor: 'pointer', border: `1px solid ${activeTab ? mvp.color : `${mvp.color}35`}`,
-                            color: activeTab ? '#fff' : mvp.color,
-                            background: activeTab ? mvp.color : `${mvp.color}0D`,
-                            boxShadow: activeTab ? `0 4px 14px ${mvp.color}40` : 'none',
-                            transition: 'background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
-                          }}>
-                          {mvp.live && (
-                            <span className="relative flex h-1.5 w-1.5">
-                              <span className="absolute inline-flex h-full w-full rounded-full ping-slow" style={{ background: activeTab ? '#fff' : mvp.color, opacity: 0.6 }}/>
-                              <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: activeTab ? '#fff' : mvp.color }}/>
-                            </span>
-                          )}
-                          {mvp.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div style={{ position: 'relative', minHeight: '58px' }}>
-                    <AnimatePresence mode="wait">
-                      <motion.div key={locusTab}
-                        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ padding: '14px 16px', borderRadius: '12px', background: `${LOCUS_MVPS[locusTab].color}0D`, border: `1px solid ${LOCUS_MVPS[locusTab].color}30` }}>
-                        <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{LOCUS_MVPS[locusTab].body}</p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </div>
-
-                {/* Condensed roadmap stepper — full detail lives on the case study */}
-                <div style={{ marginBottom: '24px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', marginBottom: '8px' }}>
-                    {LOCUS_ROADMAP.map((r, i) => (
-                      <div key={r.key} style={{ display: 'flex', alignItems: 'center', flex: i < LOCUS_ROADMAP.length - 1 ? 1 : '0 0 auto' }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                          {r.status === 'live' ? (
-                            <span className="relative flex h-2.5 w-2.5">
-                              <span className="absolute inline-flex h-full w-full rounded-full ping-slow" style={{ background: r.color, opacity: 0.6 }}/>
-                              <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: r.color }}/>
-                            </span>
-                          ) : (
-                            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: r.status === 'planned' ? '#fff' : r.color, border: `2px solid ${r.color}` }}/>
-                          )}
-                          <span style={{ fontSize: '0.5625rem', fontWeight: 700, color: r.color, textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>{r.label}</span>
-                        </div>
-                        {i < LOCUS_ROADMAP.length - 1 && (
-                          <div style={{ flex: 1, height: '2px', minWidth: '16px', marginBottom: '17px', background: r.status === 'planned' ? C.border : `${r.color}45` }}/>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  <Link to="/case/locus#roadmap" style={{ fontSize: '0.75rem', color: C.subtle, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                    onMouseEnter={e => e.currentTarget.style.color = C.text}
-                    onMouseLeave={e => e.currentTarget.style.color = C.subtle}>
-                    Full roadmap <ArrowRight size={11}/>
-                  </Link>
-                </div>
-
-                {/* Stat row — hover-lift + count-up on scroll into view */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '26px', marginBottom: '26px' }}>
-                  {LOCUS_SPOTLIGHT_STATS.map((m, i) => (
-                    <motion.div key={i} whileHover={{ y: -3 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }} style={{ cursor: 'default' }}>
-                      <p style={{ fontSize: '1.3125rem', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, ...GE }}><CountUp value={m.value}/></p>
-                      <p style={{ fontSize: '0.625rem', color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '4px' }}>{m.label}</p>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* CTAs */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
-                  <Link to="/case/locus"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: GRAD, color: '#fff', padding: '11px 24px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 600, boxShadow: '0 4px 20px rgba(124,58,237,0.3)', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s' }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 26px rgba(124,58,237,0.45)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,58,237,0.3)'; }}>
-                    View full case study <ArrowRight size={15}/>
-                  </Link>
-                  <a href="https://locusaiapp.com" target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(4,120,87,0.08)', color: C.emerald, border: '1px solid rgba(4,120,87,0.28)', padding: '11px 22px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 600, textDecoration: 'none', transition: 'transform 0.15s, border-color 0.15s' }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'rgba(4,120,87,0.5)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = 'rgba(4,120,87,0.28)'; }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: C.emerald, flexShrink: 0 }}/>
-                    locusaiapp.com <ArrowRight size={15}/>
-                  </a>
-                  <a href="#work"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: GHOST_BG, color: C.muted, border: `1px solid ${C.border}`, padding: '11px 22px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 500, textDecoration: 'none', transition: 'color 0.15s, border-color 0.15s' }}
-                    {...hoverGhost}>
-                    See all work
-                  </a>
-                </div>
-              </div>
-
-              {/* ── RIGHT: framed screenshot / flow diagram toggle ── */}
-              <div style={{ flex: '1 1 420px' }}>
-                <div style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
-                  {[['product', 'Product'], ['flow', 'How it works']].map(([key, label]) => {
-                    const active = locusView === key;
-                    return (
-                      <button key={key} type="button" onClick={() => setLocusView(key)} aria-pressed={active}
-                        style={{
-                          fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
-                          padding: '7px 14px', borderRadius: '980px', cursor: 'pointer',
-                          border: `1px solid ${active ? C.purple : C.border}`,
-                          color: active ? '#fff' : C.muted,
-                          background: active ? GRAD : 'transparent',
-                          transition: 'background 0.25s ease, color 0.25s ease, border-color 0.25s ease',
-                        }}>
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence mode="wait">
-                  {locusView === 'product' ? (
-                    <motion.div key="product" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-                      <div style={{ borderRadius: '16px', overflow: 'hidden', border: `1px solid ${C.border}`, boxShadow: '0 20px 48px rgba(20,18,38,0.14)', background: '#FFFFFF' }}>
-                        <div style={{ display: 'flex', gap: '6px', padding: '10px 14px', borderBottom: `1px solid ${C.border}`, background: '#FAFAFC' }}>
-                          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#F87171' }}/>
-                          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#FBBF24' }}/>
-                          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#34D399' }}/>
-                        </div>
-                        <img src="/locus/locus-dashboard.png" alt="Locus AI dashboard: organizational memory at a glance" style={{ width: '100%', display: 'block' }}/>
-                      </div>
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
-                        {[
-                          { src: '/locus/locus-decision-log.png', alt: 'Memory Explorer screen' },
-                          { src: '/locus/locus-pulse.png', alt: 'Team Pulse screen' },
-                          { src: '/locus/locus-search-results.png', alt: 'Search results screen' },
-                        ].map((t, ti) => (
-                          <Link key={ti} to="/case/locus" style={{ flex: 1, display: 'block' }}>
-                            <img
-                              src={t.src}
-                              alt={t.alt}
-                              loading="lazy"
-                              style={{ width: '100%', height: '56px', objectFit: 'cover', objectPosition: 'top', borderRadius: '8px', border: `1px solid ${C.border}`, transition: 'border-color 0.15s, opacity 0.15s' }}
-                              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(124,58,237,0.5)'; e.currentTarget.style.opacity = '0.85'; }}
-                              onMouseLeave={e => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.opacity = '1'; }}
-                            />
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  ) : (
-                    <motion.div key="flow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-                      style={{ borderRadius: '16px', border: `1px solid ${C.border}`, boxShadow: '0 20px 48px rgba(20,18,38,0.14)', background: '#FFFFFF', padding: '28px 20px' }}>
-                      <LocusFlowDiagram/>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* ── WORK ── */}
       <section id="work" style={{ background: C.bg, padding: '64px 0', borderTop: `1px solid ${C.border}` }}>
         <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px' }}>
@@ -957,191 +560,84 @@ export default function App() {
             <SH eyebrow="Selected Work" title="Products I've built & shipped"/>
           </motion.div>
 
-          {/* Selected highlights TL;DR */}
-          <motion.div {...up(0.06)} style={{ background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${C.blue}`, borderRadius: '14px', padding: '20px 24px', marginBottom: '28px' }}>
-            <p style={{ fontSize: '0.625rem', fontWeight: 700, color: C.blue, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px' }}>Selected highlights</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {HIGHLIGHTS.map((h, i) => (
-                h.anchor ? (
-                  <a key={i} href={h.anchor}
-                    style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.875rem', color: C.muted, textDecoration: 'none', transition: 'color 0.15s', textAlign: 'left', background: 'none', border: 'none', padding: 0, font: 'inherit' }}
-                    onMouseEnter={e => e.currentTarget.style.color = C.text}
-                    onMouseLeave={e => e.currentTarget.style.color = C.muted}>
-                    <span style={{ color: C.emerald, fontWeight: 700, flexShrink: 0 }}>→</span>
-                    {h.label}
-                  </a>
-                ) : (
-                  <button key={i} onClick={() => { setActiveFilter('All'); setSelectedProject(h.projectId); document.getElementById('work-deck')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
-                    style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.875rem', color: C.muted, textDecoration: 'none', transition: 'color 0.15s', textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit' }}
-                    onMouseEnter={e => e.currentTarget.style.color = C.text}
-                    onMouseLeave={e => e.currentTarget.style.color = C.muted}>
-                    <span style={{ color: C.emerald, fontWeight: 700, flexShrink: 0 }}>→</span>
-                    {h.label}
-                  </button>
-                )
-              ))}
-            </div>
-          </motion.div>
+          {/* Featured work — three large cards, in order: J&J, the bank, Locus AI */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '40px' }}>
+            {FEATURED_WORK.map((f, i) => {
+              const p = projects.find(pr => pr.id === f.projectId);
+              return (
+                <motion.article key={f.projectId} {...up(i * 0.06)} className="glass-card"
+                  style={{ padding: '26px 28px', border: `1px solid rgba(124,58,237,0.22)`, boxShadow: '0 0 32px rgba(124,58,237,0.07)' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '10px' }}>
+                    <div>
+                      <h3 style={{ fontSize: '1.1875rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', lineHeight: 1.3, marginBottom: '2px' }}>{f.name}</h3>
+                      <p style={{ fontSize: '0.75rem', color: C.subtle }}>{f.industry}</p>
+                    </div>
+                    {p?.badges?.[0] && (
+                      <span style={{ fontSize: '0.625rem', fontWeight: 600, color: p.badges[0].color, background: `${p.badges[0].color}1A`, border: `1px solid ${p.badges[0].color}33`, padding: '3px 10px', borderRadius: '980px', whiteSpace: 'nowrap' }}>{p.badges[0].label}</span>
+                    )}
+                  </div>
+                  <p style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.65, marginBottom: '8px' }}>{f.problem}</p>
+                  <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: '14px' }}>{f.decision}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingTop: '14px', borderTop: `1px solid ${C.border}` }}>
+                    <p style={{ fontSize: '0.875rem', fontWeight: 600, ...GE }}>{f.result}</p>
+                    <Link to={`/case/${f.projectId}`}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: GRAD, color: '#fff', fontSize: '0.8125rem', fontWeight: 600, padding: '8px 18px', borderRadius: '980px', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s', flexShrink: 0 }}
+                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(124,58,237,0.45)'; }}
+                      onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+                      Case study <ArrowRight size={13}/>
+                    </Link>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
 
-          {/* Filter bar */}
-          <motion.div {...up(0.08)} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-            {FILTER_TABS.map(f => (
-              <button key={f} onClick={() => setActiveFilter(f)}
-                style={{
-                  fontSize: '0.75rem', fontWeight: 600, padding: '6px 16px', borderRadius: '980px',
-                  border: `1px solid ${activeFilter === f ? 'transparent' : C.border}`,
-                  cursor: 'pointer', transition: 'all 0.15s',
-                  background: activeFilter === f ? GRAD : 'transparent',
-                  color: activeFilter === f ? '#fff' : C.muted,
-                }}>
-                {f}
-              </button>
-            ))}
+          {/* More work — smaller cards, responsive grid, no horizontal scroll */}
+          <motion.div {...up(0.1)} style={{ marginBottom: '14px' }}>
+            <p style={{ fontSize: '0.625rem', fontWeight: 700, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em' }}>More work</p>
           </motion.div>
-
-          {(() => {
-            const gridProjects = projects.filter(p => p.id !== 'locus'); // Locus AI has its own spotlight section above — avoid duplicating it here
-            const visibleProjects = activeFilter === 'All' ? gridProjects : gridProjects.filter(p => p.filters.includes(activeFilter));
-            const selected = visibleProjects.find(p => p.id === selectedProject) || visibleProjects[0];
-            if (!selected) return <p style={{ fontSize: '0.875rem', color: C.subtle }}>No projects match this filter.</p>;
-            return (
-              <>
-                <DeckArrows deckRef={workDeckRef} count={visibleProjects.length}/>
-                {/* Horizontal scrollable deck */}
-                <motion.div {...up(0.1)} id="work-deck" ref={workDeckRef} className="hscroll" style={{ display: 'flex', gap: '10px', overflowX: 'auto', scrollSnapType: 'x mandatory', paddingBottom: '14px', marginBottom: '8px' }}>
-                  {visibleProjects.map(p => {
-                    const isSelected = p.id === selected.id;
-                    return (
-                      <button key={p.id} onClick={() => setSelectedProject(p.id)}
-                        style={{
-                          flexShrink: 0, width: '196px', textAlign: 'left', cursor: 'pointer', scrollSnapAlign: 'start',
-                          padding: '16px 18px', borderRadius: '16px',
-                          background: isSelected ? C.surfaceAlt : C.surface,
-                          border: `1.5px solid ${isSelected ? 'rgba(124,58,237,0.5)' : C.border}`,
-                          boxShadow: isSelected ? '0 6px 20px rgba(124,58,237,0.14)' : 'none',
-                          transition: 'border-color 0.15s, box-shadow 0.15s, background 0.15s',
-                        }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                          <span style={{ fontSize: '0.625rem', color: C.subtle, fontVariantNumeric: 'tabular-nums' }}>{p.index}</span>
-                          {p.badges?.[0] && <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: p.badges[0].color, flexShrink: 0 }}/>}
-                        </div>
-                        <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, letterSpacing: '-0.01em', lineHeight: 1.25, marginBottom: '3px' }}>{p.title}</p>
-                        <p style={{ fontSize: '0.6875rem', color: C.subtle, marginBottom: '14px' }}>{p.company}</p>
-                        <p style={{ fontSize: '1.1875rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, ...GE }}>{p.heroValue}</p>
-                        <p style={{ fontSize: '0.5625rem', color: C.subtle, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{p.heroLabel}</p>
-                      </button>
-                    );
-                  })}
+          <div className="grid md:grid-cols-2 gap-3">
+            {MORE_WORK.map((m, i) => {
+              const p = projects.find(pr => pr.id === m.projectId);
+              return (
+                <motion.div key={m.projectId} {...up(i * 0.05)} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', padding: '20px 22px', display: 'flex', flexDirection: 'column' }}>
+                  <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, letterSpacing: '-0.01em', marginBottom: '2px' }}>{m.name}</h4>
+                  <p style={{ fontSize: '0.6875rem', color: C.subtle, marginBottom: '10px' }}>{m.industry}</p>
+                  <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6, marginBottom: '10px', flex: 1 }}>{m.sentence}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', paddingTop: '10px', borderTop: `1px dashed ${C.border}` }}>
+                    <p style={{ fontSize: '0.75rem', fontWeight: 600, color: C.emerald }}>{m.result}</p>
+                    {p?.slug && (
+                      <Link to={`/case/${p.slug}`} style={{ fontSize: '0.75rem', color: C.blue, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+                        Case study <ArrowRight size={11}/>
+                      </Link>
+                    )}
+                    {!p?.slug && p?.url && (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.75rem', color: C.blue, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+                        Live site <ArrowRight size={11}/>
+                      </a>
+                    )}
+                  </div>
                 </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-                {/* Detail panel */}
-                <AnimatePresence mode="wait">
-                  <motion.article key={selected.id}
-                    initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}
-                    className="glass-card"
-                    style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', border: `1px solid rgba(124,58,237,0.22)`, boxShadow: '0 0 32px rgba(124,58,237,0.07)' }}>
-
-                    {/* Top row */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.625rem', color: C.subtle, fontVariantNumeric: 'tabular-nums' }}>{selected.index}</span>
-                        <span style={{ width: '1px', height: '9px', background: C.border }}/>
-                        <span className="pill-tag" style={{ fontSize: '0.625rem', padding: '2px 8px' }}>{selected.tag}</span>
-                        {selected.badges && selected.badges.map(b => (
-                          <span key={b.label} style={{ fontSize: '0.625rem', fontWeight: 600, color: b.color, background: `${b.color}1A`, border: `1px solid ${b.color}33`, padding: '2px 8px', borderRadius: '980px' }}>{b.label}</span>
-                        ))}
-                      </div>
-                      <div style={{ textAlign: 'right', marginLeft: 'auto', maxWidth: '200px' }}>
-                        <p style={{ fontSize: '1.625rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, ...GE }}>{selected.heroValue}</p>
-                        <p style={{ fontSize: '0.5625rem', color: C.subtle, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{selected.heroLabel}</p>
-                      </div>
-                    </div>
-
-                    {/* Title */}
-                    <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: C.text, letterSpacing: '-0.015em', lineHeight: 1.3, marginBottom: '2px' }}>{selected.title}</h3>
-                    <p style={{ fontSize: '0.6875rem', color: C.subtle, marginBottom: '10px' }}>{selected.company} · {selected.period}</p>
-
-                    {/* Hook */}
-                    <p style={{ fontSize: '0.875rem', color: C.muted, lineHeight: 1.65, marginBottom: '10px' }}>{selected.hook}</p>
-
-                    {/* Scope line */}
-                    {selected.scope && (
-                      <p style={{ fontSize: '0.6875rem', color: C.subtle, lineHeight: 1.5, marginBottom: selected.aiNote ? '6px' : '14px', paddingLeft: '10px', borderLeft: `2px solid rgba(124,58,237,0.25)`, fontStyle: 'italic' }}>{selected.scope}</p>
-                    )}
-
-                    {/* AI note */}
-                    {selected.aiNote && (
-                      <p style={{ fontSize: '0.6875rem', color: '#047857', lineHeight: 1.5, marginBottom: '14px', paddingLeft: '10px', borderLeft: `2px solid rgba(124,58,237,0.45)` }}>⚡ {selected.aiNote}</p>
-                    )}
-
-                    {/* Design preview (Figma) */}
-                    {selected.designPreview && (
-                      <div style={{ marginBottom: '14px' }}>
-                        <img
-                          src={selected.designPreview.hero}
-                          alt={selected.designPreview.heroAlt}
-                          loading="lazy"
-                          style={{ width: '100%', display: 'block', borderRadius: '10px', border: `1px solid ${C.border}`, boxShadow: '0 8px 24px rgba(20,18,38,0.12)' }}
-                        />
-                        <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>
-                          {selected.designPreview.thumbs.map((t, ti) => (
-                            <a key={ti} href={t.src} target="_blank" rel="noreferrer" style={{ flex: 1, display: 'block' }}>
-                              <img
-                                src={t.src}
-                                alt={t.alt}
-                                loading="lazy"
-                                style={{ width: '100%', height: '52px', objectFit: 'cover', objectPosition: 'top', borderRadius: '6px', border: `1px solid ${C.border}`, transition: 'border-color 0.15s, opacity 0.15s' }}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(124,58,237,0.5)'; e.currentTarget.style.opacity = '0.85'; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.opacity = '1'; }}
-                              />
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Metrics */}
-                    <div style={{ display: 'flex', gap: '24px', marginBottom: '14px', flexWrap: 'wrap' }}>
-                      {selected.metrics.map((m, j) => (
-                        <div key={j}>
-                          <p style={{ fontSize: '1.0625rem', fontWeight: 700, color: C.emerald, letterSpacing: '-0.018em', lineHeight: 1 }}>{m.value}</p>
-                          <p style={{ fontSize: '0.5625rem', color: C.subtle, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{m.label}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="divider" style={{ marginBottom: '12px' }}/>
-
-                    {/* Tags + CTA */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
-                      {selected.tags.slice(0, 5).map(t => (
-                        <span key={t} className="pill-tag" style={{ fontSize: '0.625rem', padding: '2px 8px', ...(TAG_BRAND[t] ? { display: 'inline-flex', alignItems: 'center', gap: '5px' } : {}) }}>
-                          {TAG_BRAND[t] && <Brand id={TAG_BRAND[t]} size={11} radius={3}/>}
-                          {t}
-                        </span>
-                      ))}
-                      {selected.slug && (
-                        <Link to={`/case/${selected.slug}`}
-                          style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '5px', background: GRAD, color: '#fff', fontSize: '0.75rem', fontWeight: 600, padding: '6px 14px', borderRadius: '980px', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s' }}
-                          onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(124,58,237,0.45)'; }}
-                          onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
-                          Case study <ArrowRight size={11}/>
-                        </Link>
-                      )}
-                      {selected.url && (
-                        <a href={selected.url} target="_blank" rel="noopener noreferrer"
-                          style={{ marginLeft: selected.slug ? '0' : 'auto', display: 'inline-flex', alignItems: 'center', gap: '5px', background: GRAD, color: '#fff', fontSize: '0.75rem', fontWeight: 600, padding: '6px 14px', borderRadius: '980px', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s' }}
-                          onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(124,58,237,0.5)'; }}
-                          onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
-                          Live site <ArrowRight size={11}/>
-                        </a>
-                      )}
-                    </div>
-                  </motion.article>
-                </AnimatePresence>
-              </>
-            );
-          })()}
+      {/* ── HOW I WORK ── */}
+      <section style={{ background: C.bg, padding: '48px 0 64px', borderTop: `1px solid ${C.border}` }}>
+        <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px' }}>
+          <motion.div {...up(0)}>
+            <SH eyebrow="How I Work" title="A few decisions I make the same way every time"/>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-3">
+            {HOW_I_WORK.map((h, i) => (
+              <motion.div key={h.title} {...up(i * 0.06)} style={{ background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${C.purple}`, borderRadius: '14px', padding: '20px 22px' }}>
+                <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, letterSpacing: '-0.01em', marginBottom: '8px' }}>{h.title}</h4>
+                <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{h.proof}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1295,32 +791,19 @@ export default function App() {
             <p style={{ fontSize: '0.625rem', fontWeight: 700, color: C.gold, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '5px' }}>
               <Award size={10}/> Licenses & Certifications
             </p>
-            <p style={{ fontSize: '0.8125rem', color: C.subtle, marginBottom: '20px' }}>
-              {CERTIFICATIONS.reduce((n, g) => n + g.items.length, 0)} credentials across AI, product, agile, and cloud.
-            </p>
-
-            {CERTIFICATIONS.map((group, gi) => (
-              <div key={group.group} style={{ marginBottom: gi === CERTIFICATIONS.length - 1 ? 0 : '22px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                  <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: C.text, whiteSpace: 'nowrap' }}>{group.group}</span>
-                  <span style={{ fontSize: '0.625rem', color: C.subtle }}>({group.items.length})</span>
-                  <div style={{ flex: 1, height: '1px', background: C.border }}/>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {CERTIFICATIONS.map((c, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '10px 12px', borderRadius: '12px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  <Brand id={c.brand} size={22} radius={6}/>
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, lineHeight: 1.35 }}>{c.name}</p>
+                    <p style={{ fontSize: '0.6875rem', color: C.subtle, marginTop: '2px' }}>
+                      {c.issuer} · {c.date}{c.expires ? ` – ${c.expires}` : ''}
+                    </p>
+                  </div>
                 </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                  {group.items.map((c, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '10px 12px', borderRadius: '12px', background: C.surface, border: `1px solid ${C.border}` }}>
-                      <Brand id={c.brand} size={22} radius={6}/>
-                      <div style={{ minWidth: 0 }}>
-                        <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.text, lineHeight: 1.35 }}>{c.name}</p>
-                        <p style={{ fontSize: '0.6875rem', color: C.subtle, marginTop: '2px' }}>
-                          {c.issuer} · {c.date}{c.expires ? ` – ${c.expires}` : ''}{c.expired ? ` (expired ${c.expired})` : ''}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -1333,7 +816,7 @@ export default function App() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-3">
-            {TESTIMONIALS.map((t, i) => (
+            {TESTIMONIALS.filter(t => showAllTestimonials || !t.more).map((t, i) => (
               <motion.div
                 key={i}
                 {...up(i * 0.08)}
@@ -1380,22 +863,37 @@ export default function App() {
               </motion.div>
             ))}
           </div>
+
+          {TESTIMONIALS.some(t => t.more) && (
+            <div style={{ textAlign: 'center', marginTop: '20px' }}>
+              <button type="button" onClick={() => setShowAllTestimonials(v => !v)}
+                style={{ fontSize: '0.8125rem', fontWeight: 600, color: C.blue, background: 'none', border: 'none', cursor: 'pointer', padding: '8px 16px' }}>
+                {showAllTestimonials ? 'Show less' : 'Show more'}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section style={{ background: C.bg, padding: '72px 24px', textAlign: 'center', borderTop: `1px solid ${C.border}` }}>
+      {/* ── ABOUT ── */}
+      <section id="about" style={{ background: C.bg, padding: '64px 0', borderTop: `1px solid ${C.border}` }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 28px' }}>
+          <motion.div {...up(0)}>
+            <SH eyebrow="About" title="How I got here"/>
+          </motion.div>
+          <motion.p {...up(0.06)} style={{ fontSize: '0.9375rem', color: C.muted, lineHeight: 1.8, maxWidth: '680px' }}>
+            I started as a developer building payment integrations and KYC workflows for a banking platform in India. That work pulled me into program and product management, where I found I liked owning outcomes more than code. I came to the U.S. for a master's in Information Technology Management, and have spent the years since building AI products in regulated, high-stakes environments. Outside of work, I advise product managers as they build and launch products from scratch.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* ── CONTACT ── */}
+      <section id="contact" style={{ background: C.bg, padding: '72px 24px', textAlign: 'center', borderTop: `1px solid ${C.border}` }}>
         <motion.div {...up(0)} style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <p style={{ fontSize: '0.625rem', fontWeight: 600, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>Let's talk</p>
-          <h2 style={{ fontSize: 'clamp(2rem,5vw,3.25rem)', fontWeight: 800, letterSpacing: '-0.028em', lineHeight: 1.1, marginBottom: '14px' }}>
-            Looking for a Product/Program Leader<br/>who can <span style={G}>own it end-to-end</span>?
+          <p style={{ fontSize: '0.625rem', fontWeight: 600, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>Contact</p>
+          <h2 style={{ fontSize: 'clamp(1.75rem,4vw,2.75rem)', fontWeight: 800, letterSpacing: '-0.028em', lineHeight: 1.2, marginBottom: '28px' }}>
+            Bringing AI into real operations, or planning a complex launch? <span style={G}>Let's talk.</span>
           </h2>
-          <p style={{ fontSize: '1rem', color: C.muted, lineHeight: 1.7, marginBottom: '10px' }}>
-            I'm best suited for <strong style={{ color: C.text }}>Senior PM, Staff PM, and Program Manager roles</strong> where AI/ML is core to the product: FinTech, MedTech, GovTech, or Enterprise SaaS.
-          </p>
-          <p style={{ fontSize: '0.9375rem', color: C.subtle, lineHeight: 1.65, marginBottom: '32px' }}>
-            I operate at both <span style={{ color: C.blue }}>0→1</span> (greenfield, discovery-first, fast validation) and <span style={{ color: C.emerald }}>1→10</span> (experimentation, cross-functional execution, data-driven scaling). Let's see if there's a fit.
-          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
             <a href="mailto:shrivastavashubham213@gmail.com"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: GRAD, color: '#fff', padding: '12px 26px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 600, boxShadow: '0 4px 20px rgba(124,58,237,0.32)', textDecoration: 'none', transition: 'transform 0.15s, box-shadow 0.15s', wordBreak: 'break-word', maxWidth: '100%' }}
@@ -1408,12 +906,6 @@ export default function App() {
               onMouseEnter={e => { e.currentTarget.style.color = C.purple; e.currentTarget.style.borderColor = 'rgba(124,58,237,0.4)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
               onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; e.currentTarget.style.transform = ''; }}>
               <LinkedIn/> LinkedIn
-            </a>
-            <a href="https://github.com/shubhamshrivastava11" target="_blank" rel="noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(20,18,38,0.045)', color: C.muted, border: `1px solid ${C.border}`, padding: '12px 24px', borderRadius: '980px', fontSize: '0.9375rem', fontWeight: 500, textDecoration: 'none', transition: 'color 0.15s, border-color 0.15s, transform 0.15s' }}
-              onMouseEnter={e => { e.currentTarget.style.color = C.text; e.currentTarget.style.borderColor = 'rgba(20,18,38,0.25)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; e.currentTarget.style.transform = ''; }}>
-              <GitHub/> GitHub
             </a>
           </div>
         </motion.div>

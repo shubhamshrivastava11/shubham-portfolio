@@ -546,15 +546,17 @@ export default function CaseStudy() {
             <Link to="/" className="nav-link inline-flex items-center gap-2" style={{ fontSize: '0.9375rem' }}>
               <ArrowLeft size={14}/> All projects
             </Link>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              {caseStudies.filter(c => c.slug !== slug).slice(0, 2).map(c => (
-                <Link key={c.slug} to={`/case/${c.slug}`}
-                  className="nav-link"
-                  style={{ fontSize: '0.8125rem', fontWeight: 500, padding: '7px 16px', borderRadius: '980px', background: C.surface, border: `1px solid ${C.border}` }}>
-                  {c.company} →
+            {(() => {
+              const idx = caseStudies.findIndex(c => c.slug === slug);
+              const next = caseStudies[(idx + 1) % caseStudies.length];
+              return (
+                <Link to={`/case/${next.slug}`}
+                  className="nav-link inline-flex items-center gap-2"
+                  style={{ fontSize: '0.875rem', fontWeight: 500, padding: '7px 16px', borderRadius: '980px', background: C.surface, border: `1px solid ${C.border}` }}>
+                  Next case study: {next.company} <ChevronRight size={14}/>
                 </Link>
-              ))}
-            </div>
+              );
+            })()}
           </div>
         </motion.div>
 

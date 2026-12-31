@@ -12,32 +12,39 @@ export const caseStudies = [
       { value: '400+', label: 'Analyst hrs freed/mo' },
       { value: '4', label: 'Global regions' },
     ],
+    summary: {
+      problem: "A legacy SAP system left invoice processing fragile and manual across four regions, with no reliable way to catch errors before they became costly.",
+      role: 'Product & Program Manager II — led discovery, the cloud migration business case, and the AI pipeline design.',
+      decision: 'Automate only what the model could handle at high confidence, and route everything else to a person.',
+      result: '$2.4M+ saved a year, invoice extraction errors down from 12% to under 2%.',
+      status: 'Launched',
+    },
     problem: {
-      heading: 'A legacy SAP system holding 4 global finance teams hostage',
+      heading: 'A legacy SAP system holding global finance hostage',
       body: [
         'This pipeline is part of a $75M+ enterprise AI and digital transformation portfolio I lead across North America, South America, EMEA, and Asia Pacific.',
-        'J&J\'s Accounts Payable team was running invoice processing on a monolithic SAP system that hadn\'t been modernised in over a decade. Across all four regions, analysts were manually keying in invoice data, cross-checking PDFs, and chasing approvals over email, a process so fragile that a single point of failure could halt payment runs for an entire region.',
-        'The cost wasn\'t just inefficiency. It was downstream compliance risk: wrong invoice data meant wrong GL entries, which meant audit findings. Finance leadership had flagged it as a top-3 operational risk two years running, but prior attempts to fix it had died in architecture debates.',
+        'J&J\'s Accounts Payable team was running invoice processing on a monolithic SAP system that hadn\'t been modernised in over a decade. Analysts were manually keying in invoice data, cross-checking PDFs, and chasing approvals over email, a process so fragile that a single point of failure could halt payment runs for an entire region.',
+        'The cost wasn\'t just inefficiency. It was downstream compliance risk: wrong invoice data meant wrong GL entries. Finance leadership had been trying to fix this for two years.',
       ],
       callout: 'Manual data entry error rate was running at 12%: every 1-in-8 invoices had a field that needed correction before it could be approved.',
     },
     approach: {
-      heading: 'Discovery first, architecture second',
+      heading: 'Decide what to automate, then build around it',
       steps: [
         {
           num: '01',
-          title: 'Structured discovery across 4 regions',
+          title: 'Structured discovery across every region',
           body: 'Ran user interviews with AP analysts, controllers, and compliance leads across North America, South America, EMEA, and Asia Pacific. Mapped the full invoice lifecycle end-to-end and identified 11 distinct failure modes, from OCR errors on scanned PDFs to timezone-driven SLA misses.',
         },
         {
           num: '02',
           title: 'Built the business case for cloud migration',
-          body: 'Worked with finance and engineering to quantify the cost of status quo vs. a cloud-native rebuild. The ROI model showed break-even at 14 months with $2.4M in recurring annual savings, enough to get executive sign-off in one review cycle.',
+          body: 'Worked with finance and engineering to quantify the cost of status quo vs. a cloud-native rebuild. The ROI model showed break-even at 14 months, enough to get executive sign-off in one review cycle.',
         },
         {
           num: '03',
-          title: 'Designed the AI pipeline with guardrails',
-          body: 'Partnered with ML engineers to spec an NLP/RAG extraction pipeline. The key design decision: mandatory human-in-the-loop review for any invoice above $50K or with confidence score below 92%. This was critical for PII compliance and to get Finance\'s buy-in.',
+          title: 'Decided what the AI should handle, and what a person should',
+          body: "Partnered with ML engineers to spec an NLP/RAG extraction pipeline built around one rule: the model only acts automatically on extractions it's confident about. Anything below that bar goes to a person for review, never auto-populated. That decision, not the model's raw accuracy, is what got Finance's buy-in.",
         },
         {
           num: '04',
@@ -51,7 +58,7 @@ export const caseStudies = [
       items: [
         { label: 'AI Invoice Extraction (NLP/RAG)', desc: 'End-to-end pipeline extracting structured data from PDFs, emails, and EDI files. PII redaction baked into the pipeline before any data hits storage.' },
         { label: 'LLM Hallucination Guardrails', desc: 'Confidence scoring on every extracted field. Low-confidence fields flagged for human review rather than auto-populated, critical for a finance context where errors have real dollar consequences.' },
-        { label: 'SAP S/4HANA → AWS Migration', desc: 'Full migration from SAP monolith to microservices on AWS, modernizing enterprise payment platforms across four regions. Event-driven architecture with SQS queues between extraction, validation, and approval stages.' },
+        { label: 'SAP S/4HANA → AWS Migration', desc: 'Full migration from SAP monolith to microservices on AWS, modernizing enterprise payment platforms across all regions. Event-driven architecture with SQS queues between extraction, validation, and approval stages.' },
         { label: 'AI Anomaly Detection in ERP', desc: 'ML model running on ERP transaction data to flag invoice patterns that historically preceded compliance findings. Cut downstream errors by 40%.' },
       ],
     },
@@ -82,10 +89,17 @@ export const caseStudies = [
       { value: '1.6d', label: 'MTTR (was 4 days)' },
       { value: '15+', label: 'State agencies served' },
     ],
+    summary: {
+      problem: 'A state compliance platform had no formal UAT process and an unprioritized backlog, eight weeks from a hard launch deadline.',
+      role: 'Product & Program Manager (Contract) — built the UAT lifecycle and QA-to-engineering process from scratch.',
+      decision: 'Fixed the testing and triage process first, before touching the product itself.',
+      result: '50+ critical defects caught before launch; MTTR cut from 4 days to 1.6.',
+      status: 'Launched',
+    },
     problem: {
       heading: 'No QA process. 15 state agencies. A hard launch deadline.',
       body: [
-        'Deloitte was building a compliance platform to help 15+ state education agencies manage federal reporting requirements. The problem: the platform was 8 weeks from launch with no formal UAT process and a backlog of 1,200+ items with zero prioritisation, and compliance records had errors that could trigger federal audit findings.',
+        'Deloitte was building a compliance platform, with a 25-person delivery team, to help 15+ state education agencies manage federal reporting requirements. The problem: the platform was 8 weeks from launch with no formal UAT process and a backlog of 1,200+ items with zero prioritisation, and compliance records had errors that could trigger federal audit findings.',
         'The QA-to-Engineering handoff was entirely informal. Testers filed bugs in an email chain. Engineers triaged based on who was loudest. The result was a 4-day average MTTR, with critical bugs getting stuck in a queue behind cosmetic fixes.',
       ],
       callout: 'A single missed federal compliance deadline for a state agency can trigger funding clawbacks worth millions of dollars. The stakes were high.',
@@ -100,7 +114,7 @@ export const caseStudies = [
         },
         {
           num: '02',
-          title: 'Applied AI clustering to the 1,200-item backlog',
+          title: 'Applied AI clustering to the backlog',
           body: 'Used NLP-based text clustering on the backlog to group semantically similar items. Surfaced 34% of backlog items as duplicates or low-signal noise. Eliminated them in one backlog grooming session, instantly reducing sprint load without any stakeholder conflict.',
         },
         {
@@ -118,10 +132,10 @@ export const caseStudies = [
     built: {
       heading: 'What shipped',
       items: [
-        { label: 'Structured UAT Lifecycle', desc: '6-module test framework with entry/exit criteria, test case library, and sign-off gates. Adopted as Deloitte\'s internal standard for GovTech engagements.' },
-        { label: 'AI-Assisted Backlog Clustering', desc: 'NLP clustering pipeline that reduced a 1,200-item backlog by 34% in a single session. Freed the team to focus on what actually mattered for launch.' },
+        { label: 'Structured UAT Lifecycle', desc: '6-module test framework with entry/exit criteria, test case library, and sign-off gates.' },
+        { label: 'AI-Assisted Backlog Clustering', desc: 'NLP clustering pipeline that reduced the backlog by 34% in a single session. Freed the team to focus on what actually mattered for launch.' },
         { label: 'P0–P3 Triage System', desc: 'Severity-based SLA framework with real-time Jira tracking. P0 bugs had a 4-hour response target; MTTR dropped from 4 days to 1.6 days within 2 sprint cycles.' },
-        { label: 'Data Quality Monitoring Dashboard', desc: 'Power BI dashboard tracking compliance records across all 15 agencies in real time.' },
+        { label: 'Data Quality Monitoring Dashboard', desc: 'Power BI dashboard tracking compliance records across all agencies in real time.' },
       ],
     },
     results: {
@@ -151,26 +165,33 @@ export const caseStudies = [
       { value: '60%', label: 'Fewer escalations' },
       { value: '8 wks', label: 'Discovery to MVP' },
     ],
+    summary: {
+      problem: 'A global bank needed a regulatory reporting engine built from zero, with no existing product, inside a hard deadline.',
+      role: 'Product & Program Manager — owned discovery, MVP scope, and usability testing through launch.',
+      decision: 'Scoped the first release to only ISO 20022 and core AML reporting, explicitly deferring KYC onboarding and audit trail to v2.',
+      result: 'Filing success up from ~85% to ~97%, shipped in 8 weeks.',
+      status: 'Launched',
+    },
     problem: {
-      heading: 'A global bank with an 8-week deadline and no product',
+      heading: 'A global bank with a hard deadline and no product',
       body: [
-        'A global bank\'s US compliance team needed a regulatory reporting engine that could handle ISO 20022 transaction reporting and AML/KYC screening before a hard regulatory deadline. They came to Cygnus Compliance with 8 weeks on the clock, no existing product to build on, and a compliance team that had never used a software-driven reporting workflow.',
+        'A global bank\'s US compliance team needed a regulatory reporting engine that could handle ISO 20022 transaction reporting and AML/KYC screening before a hard regulatory deadline. They came to Cygnus Compliance with no existing product to build on, and a compliance team that had never used a software-driven reporting workflow.',
         'The filing success problem was the sharpest risk: manual compliance submissions were running at ~85% filing success, meaning about 15% of reports had errors that required manual remediation, a process that took 2-3 days per submission and was creating a backlog of escalations that threatened the compliance deadline.',
       ],
       callout: 'Missing the ISO 20022 deadline would have resulted in regulatory sanctions. There was no option to slip the timeline.',
     },
     approach: {
-      heading: 'Compressed discovery, three rounds of usability testing',
+      heading: 'What went in, what waited, and why',
       steps: [
         {
           num: '01',
-          title: 'Rapid discovery in week 1',
-          body: 'Ran a 5-day discovery sprint with the bank\'s compliance officers and IT team. Mapped the full regulatory reporting workflow, identified the 8 data fields with the highest error rates, and documented the PCI-DSS and AML/KYC constraints that the product had to satisfy.',
+          title: 'Defined MVP scope with hard constraints',
+          body: 'With 8 weeks total, I defined an MVP that covered only the ISO 20022 and core AML reporting flows, explicitly out-of-scoping KYC onboarding and audit trail features for v2. Got sign-off from the bank\'s compliance lead on the scope in writing before any engineering started.',
         },
         {
           num: '02',
-          title: 'Defined MVP scope with hard constraints',
-          body: 'With 8 weeks total, I defined an MVP that covered only the ISO 20022 and core AML reporting flows, explicitly out-of-scoping KYC onboarding and audit trail features for v2. Got sign-off from the bank\'s compliance lead on the scope in writing before any engineering started.',
+          title: 'Rapid discovery in week 1',
+          body: 'Ran a 5-day discovery sprint with the bank\'s compliance officers and IT team. Mapped the full regulatory reporting workflow, identified the 8 data fields with the highest error rates, and documented the PCI-DSS and AML/KYC constraints that the product had to satisfy.',
         },
         {
           num: '03',
@@ -222,13 +243,20 @@ export const caseStudies = [
       { value: '61%', label: '6-mo retention (↑ from 46%)' },
       { value: '40%', label: 'DAU/MAU ratio in Q1' },
     ],
+    summary: {
+      problem: "Most users dropped off at a single long registration screen before ever reaching the app's core value.",
+      role: 'Product & Program Manager (Contract) — owned analytics instrumentation, the A/B testing program, and retention strategy.',
+      decision: 'Built measurement infrastructure first, then let the funnel data point to the fix instead of guessing.',
+      result: 'Onboarding completion up 33 points; installs to 75K.',
+      status: 'Launched',
+    },
     problem: {
-      heading: 'A new app bleeding users before they ever saw the core product',
+      heading: 'Users were dropping off at one long form, not spread across the funnel',
       body: [
-        'Digital iTechnology launched its consumer mobile app with strong initial download numbers driven by paid acquisition, but the product team quickly realised they had a leaky bucket: 54% of users were churning before the end of month 6, and the onboarding completion rate was sitting at 41%. Most users were dropping off before they\'d experienced the core value proposition.',
-        'The team had no behavioral analytics infrastructure in place, which meant retention decisions were being made on intuition. There was no cohort view, no funnel visibility, and no A/B testing framework, just a hunch that the onboarding was "a bit long."',
+        'Digital iTechnology launched its consumer mobile app with strong initial download numbers driven by paid acquisition, but the product team quickly realised they had a leaky bucket: 54% of users were churning before the end of month 6, and the onboarding completion rate was sitting at 41%.',
+        'The team had no behavioral analytics infrastructure in place, which meant retention decisions were being made on intuition, just a hunch that the onboarding was "a bit long."',
       ],
-      callout: 'At a CAC of $2.80 per install, a 54% churn rate meant the business was spending $2.80 to acquire users it was losing before they converted to any meaningful engagement.',
+      callout: "Funnel analysis would later show that 63% of all onboarding drop-off happened at a single seven-field registration screen. Most users never got past it to see the product's core value.",
     },
     approach: {
       heading: 'Build measurement infrastructure, then run experiments',
@@ -246,7 +274,7 @@ export const caseStudies = [
         {
           num: '03',
           title: 'Ran 5 A/B tests on the onboarding flow',
-          body: 'Tested progressive disclosure (collecting only email + name upfront, deferring other fields), a social login option, and two different value proposition framings. Each test ran for 2 weeks with statistical significance targets set at 95% confidence. The progressive disclosure variant won decisively (+33% completion).',
+          body: 'Tested progressive disclosure (collecting only email + name upfront, deferring other fields), a social login option, and two different value proposition framings. Each test ran for 2 weeks with statistical significance targets set at 95% confidence. The progressive disclosure variant won decisively.',
         },
         {
           num: '04',

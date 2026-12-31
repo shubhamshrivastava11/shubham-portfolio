@@ -524,7 +524,7 @@ export default function App() {
 
               {/* Location */}
               <motion.p {...up(0.13)} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.subtle }}>
-                <MapPin size={12} style={{ color: C.purple }}/> Jersey City, NJ · Open to relocation · Remote-first OK
+                <MapPin size={12} style={{ color: C.purple }}/> Jersey City, NJ · Open to relocation
               </motion.p>
             </div>
 

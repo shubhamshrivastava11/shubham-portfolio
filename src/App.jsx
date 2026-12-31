@@ -478,7 +478,7 @@ export default function App() {
                   <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: C.green }}/>
                 </span>
                 <span style={{ fontSize: '0.6875rem', color: C.muted, letterSpacing: '0.08em', fontWeight: 500, textTransform: 'uppercase' }}>
-                  Open to Senior PM · Program Manager · NYC or Remote
+                  Open to Senior Product & Program Manager · NYC or Remote
                 </span>
               </motion.div>
 

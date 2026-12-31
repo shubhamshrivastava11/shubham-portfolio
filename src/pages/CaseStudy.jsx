@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { caseStudies } from '../data/caseStudies';
-import { Brand } from '../components/Brand';
+import { Brand, BRANDS } from '../components/Brand';
 
 const C = {
   bg:     '#FFFFFF',
@@ -31,31 +31,123 @@ const ROADMAP_STATUS = {
   planned: { label: 'Planned',         color: '#6B6775' },
 };
 
-/* Layered-stack diagram for the AI Architecture section — distinct from the
-   homepage's horizontal LocusFlowDiagram (a sequence), this is a stack of
-   labeled layers connected top to bottom, appropriate for "architecture." */
-function ArchitectureDiagram({ layers, mvp02Layer, accent }) {
+/* Vertical connector between pipeline stages, with looping "live data"
+   dots traveling down the track. Purely decorative — hidden under
+   prefers-reduced-motion, since the static layout already conveys the
+   same information via labels and arrows. */
+function FlowConnector({ color, reduceMotion, dotCount = 1 }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' }}>
-      {layers.map((l, i) => (
-        <div key={l.key}>
-          <div style={{ padding: '16px 18px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${accent}` }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-              {l.brands && (
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  {l.brands.map(b => <Brand key={b} id={b} size={18} radius={5}/>)}
-                </div>
-              )}
-              <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text }}>{l.title}</p>
-            </div>
-            <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{l.desc}</p>
-          </div>
-          {i < layers.length - 1 && <div style={{ width: '0px', height: '16px', margin: '0 auto', borderLeft: `2px solid ${C.border}` }}/>}
-        </div>
+    <div style={{ position: 'relative', width: '2px', height: '26px', margin: '0 auto', background: color }}>
+      {!reduceMotion && Array.from({ length: dotCount }).map((_, i) => (
+        <motion.span key={i}
+          initial={{ top: '-14%', opacity: 0 }}
+          animate={{ top: '110%', opacity: [0, 1, 1, 0] }}
+          transition={{ duration: 1.3, repeat: Infinity, ease: 'linear', delay: i * (1.3 / dotCount) }}
+          style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', width: '9px', height: '9px', borderRadius: '50%', background: color, boxShadow: `0 0 8px ${color}` }}
+        />
       ))}
-      {mvp02Layer && (
+    </div>
+  );
+}
+
+/* Full animated process-flow diagram for Locus AI's architecture section:
+   every source connector named individually, the Memory Engine, an
+   internal Memory → Citation → View Original sequence for the Trust
+   Layer, the three named product-surface components, and the MVP 02
+   feedback loop back into the Memory Engine — all connected by the
+   looping FlowConnector above so the diagram reads as "live." */
+function ArchitectureDiagram({ layers, mvp02Layer, accent }) {
+  const reduceMotion = useReducedMotion();
+  const sources = layers.find(l => l.key === 'sources');
+  const memory = layers.find(l => l.key === 'memory');
+  const trust = layers.find(l => l.key === 'trust');
+  const surface = layers.find(l => l.key === 'surface');
+  const box = { padding: '16px 18px', borderRadius: '14px', background: C.surface, border: `1px solid ${C.border}`, borderLeft: `3px solid ${accent}` };
+  const pill = { fontSize: '0.75rem', fontWeight: 600, color: accent, background: `${accent}12`, border: `1px solid ${accent}30`, borderRadius: '980px', padding: '4px 11px', whiteSpace: 'nowrap' };
+
+  return (
+    <div>
+      {/* Sources — every connector named individually */}
+      {sources && (
         <>
-          <div style={{ width: '0px', height: '16px', margin: '0 auto', borderLeft: `2px dashed ${C.border}` }}/>
+          <p style={{ fontSize: '0.6875rem', fontWeight: 700, color: C.subtle, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>{sources.title} · {sources.brands.length} connectors, in pilot</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))', gap: '8px' }}>
+            {sources.brands.map(b => (
+              <div key={b} style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '8px 10px', borderRadius: '10px', background: C.bg, border: `1px solid ${C.border}` }}>
+                <Brand id={b} size={16} radius={4}/>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: C.text }}>{BRANDS[b]?.name || b}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6, marginTop: '10px' }}>{sources.desc}</p>
+        </>
+      )}
+
+      <FlowConnector color={accent} reduceMotion={reduceMotion} dotCount={3}/>
+
+      {/* Memory Engine */}
+      {memory && (
+        <div style={box}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+            {memory.brands && (
+              <div style={{ display: 'flex', gap: '6px' }}>
+                {memory.brands.map(b => <Brand key={b} id={b} size={18} radius={5}/>)}
+              </div>
+            )}
+            <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text }}>{memory.title}</p>
+          </div>
+          <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{memory.desc}</p>
+        </div>
+      )}
+
+      <FlowConnector color={accent} reduceMotion={reduceMotion} dotCount={2}/>
+
+      {/* Trust Layer — internal Memory → Citation → View Original sequence */}
+      {trust && (
+        <div style={box}>
+          <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, marginBottom: '10px' }}>{trust.title}</p>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
+            {['Memory', 'Citation', 'View Original'].map((step, i) => (
+              <div key={step} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={pill}>{step}</span>
+                {i < 2 && <ChevronRight size={13} style={{ color: accent, flexShrink: 0 }}/>}
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{trust.desc}</p>
+        </div>
+      )}
+
+      <FlowConnector color={accent} reduceMotion={reduceMotion} dotCount={2}/>
+
+      {/* Product Surface — three named components */}
+      {surface && (
+        <div style={box}>
+          <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: C.text, marginBottom: '10px' }}>{surface.title}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginBottom: '10px' }}>
+            {['Loci', 'Memory Explorer', 'Team Pulse'].map(item => (
+              <span key={item} style={{ fontSize: '0.75rem', fontWeight: 600, color: C.text, background: C.bg, border: `1px solid ${C.border}`, borderRadius: '980px', padding: '5px 12px' }}>{item}</span>
+            ))}
+          </div>
+          <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{surface.desc}</p>
+        </div>
+      )}
+
+      {/* MVP 02 feedback loop, back into the Memory Engine */}
+      {mvp02Layer && (
+        <div style={{ marginTop: '22px' }}>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', overflow: 'hidden' }}>
+            <div style={{ flex: 1, height: '2px', backgroundImage: `linear-gradient(90deg, ${accent} 50%, transparent 50%)`, backgroundSize: '10px 2px' }}/>
+            <span style={{ fontSize: '0.625rem', fontWeight: 700, color: accent, textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>feeds back into the Memory Engine</span>
+            <div style={{ flex: 1, height: '2px', backgroundImage: `linear-gradient(90deg, ${accent} 50%, transparent 50%)`, backgroundSize: '10px 2px' }}/>
+            {!reduceMotion && (
+              <motion.span
+                initial={{ left: '0%' }} animate={{ left: '100%' }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                style={{ position: 'absolute', top: '50%', width: '9px', height: '9px', marginTop: '-4.5px', marginLeft: '-4.5px', borderRadius: '50%', background: accent, boxShadow: `0 0 8px ${accent}` }}
+              />
+            )}
+          </div>
           <div style={{ padding: '16px 18px', borderRadius: '14px', background: `${accent}08`, border: `1px dashed ${accent}55` }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', flexWrap: 'wrap', gap: '8px' }}>
               <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: accent }}>{mvp02Layer.title}</p>
@@ -63,7 +155,7 @@ function ArchitectureDiagram({ layers, mvp02Layer, accent }) {
             </div>
             <p style={{ fontSize: '0.8125rem', color: C.muted, lineHeight: 1.6 }}>{mvp02Layer.desc}</p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

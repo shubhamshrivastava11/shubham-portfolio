@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Play } from 'lucide-react';
 import { caseStudies } from '../data/caseStudies';
 import { Brand, BRANDS } from '../components/Brand';
 
@@ -314,10 +314,22 @@ export default function CaseStudy() {
 
           {cs.press && (
             <a href={cs.press.url} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: C.purple, textDecoration: 'none', marginTop: '16px' }}
-              onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}
-              onMouseLeave={e => e.currentTarget.style.textDecoration = 'none'}>
-              Featured on {cs.press.outlet}: {cs.press.note} <ChevronRight size={13}/>
+              style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '16px', maxWidth: '480px', background: `${accent}0D`, border: `1px solid ${accent}30`, borderRadius: '14px', padding: '8px', textDecoration: 'none', transition: 'background 0.15s, border-color 0.15s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = `${accent}1A`; e.currentTarget.style.borderColor = `${accent}55`; }}
+              onMouseLeave={e => { e.currentTarget.style.background = `${accent}0D`; e.currentTarget.style.borderColor = `${accent}30`; }}>
+              {cs.press.thumb && (
+                <div style={{ position: 'relative', flexShrink: 0, width: '96px', height: '54px', borderRadius: '8px', overflow: 'hidden' }}>
+                  <img src={cs.press.thumb} alt={`${cs.press.outlet} episode thumbnail`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}/>
+                  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(20,18,38,0.28)' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '24px', height: '24px', borderRadius: '50%', background: 'rgba(255,255,255,0.92)' }}>
+                      <Play size={11} fill={accent} color={accent} style={{ marginLeft: '1px' }}/>
+                    </span>
+                  </div>
+                </div>
+              )}
+              <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: accent, lineHeight: 1.45 }}>
+                Featured on {cs.press.outlet}: {cs.press.note} <ChevronRight size={13} style={{ display: 'inline', verticalAlign: 'middle' }}/>
+              </p>
             </a>
           )}
         </motion.div>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Mail, Briefcase, GraduationCap, Award, ArrowRight, Download, MapPin, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Mail, Briefcase, GraduationCap, Award, ArrowRight, Download, MapPin, Star, Quote, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { LinkedIn, GitHub, Brand } from './components/Brand';
 
 /* Explicit prev/next controls for horizontal decks — horizontal scroll is
@@ -220,7 +220,7 @@ const FEATURED_WORK = [
     decision: 'I co-founded Locus AI and lead product vision, customer research, scope, and go-to-market for a team of 15+.',
     result: '40+ users have joined the pilot across ten workplace connectors.',
     url: 'https://locusaiapp.com',
-    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9' },
+    press: { outlet: 'Product Insider Podcast', url: 'https://youtu.be/5cH0DbuJQbs', note: 'after Locus AI placed in the Top 3 products of AI PM Bootcamp Cohort 9', thumb: 'https://img.youtube.com/vi/5cH0DbuJQbs/hqdefault.jpg' },
   },
   {
     projectId: 'jj-ai-invoice', name: 'AI Invoice Pipeline & Cloud Migration', industry: 'MedTech · Enterprise AI',
@@ -600,10 +600,22 @@ export default function App() {
                   <p style={{ fontSize: '0.9375rem', color: C.text, lineHeight: 1.65, marginBottom: f.press ? '12px' : '14px' }}>{f.decision}</p>
                   {f.press && (
                     <a href={f.press.url} target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.8125rem', fontWeight: 600, color: '#4D7C0F', background: 'rgba(132,204,22,0.1)', border: '1px solid rgba(132,204,22,0.3)', borderRadius: '980px', padding: '6px 14px', textDecoration: 'none', marginBottom: '14px', transition: 'background 0.15s, border-color 0.15s' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(132,204,22,0.1)', border: '1px solid rgba(132,204,22,0.3)', borderRadius: '14px', padding: '8px', textDecoration: 'none', marginBottom: '14px', transition: 'background 0.15s, border-color 0.15s' }}
                       onMouseEnter={e => { e.currentTarget.style.background = 'rgba(132,204,22,0.18)'; e.currentTarget.style.borderColor = 'rgba(132,204,22,0.5)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = 'rgba(132,204,22,0.1)'; e.currentTarget.style.borderColor = 'rgba(132,204,22,0.3)'; }}>
-                      Featured on {f.press.outlet} — {f.press.note} <ArrowRight size={12}/>
+                      {f.press.thumb && (
+                        <div style={{ position: 'relative', flexShrink: 0, width: '88px', height: '50px', borderRadius: '8px', overflow: 'hidden' }}>
+                          <img src={f.press.thumb} alt={`${f.press.outlet} episode thumbnail`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}/>
+                          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(20,18,38,0.28)' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(255,255,255,0.92)' }}>
+                              <Play size={10} fill="#4D7C0F" color="#4D7C0F" style={{ marginLeft: '1px' }}/>
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#4D7C0F', lineHeight: 1.45 }}>
+                        Featured on {f.press.outlet} — {f.press.note} <ArrowRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }}/>
+                      </p>
                     </a>
                   )}
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingTop: '14px', borderTop: `1px solid ${C.border}` }}>

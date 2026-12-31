@@ -357,6 +357,8 @@ export const caseStudies = [
     voc: {
       heading: '25 structured interviews, 5 hypotheses scored',
       intro: "Before designing a single screen, I ran structured VoC interviews (25 completed against a target of 22) with PMs, engineers, and designers across enterprise, startup, and consultancy teams, scored on pain intensity, workaround quality, and willingness to pay against five specific hypotheses. This research, focused on how teams lose track of decisions, was the seed that grew into Locus AI's broader organizational-memory thesis.",
+      image: '/locus/locus-voc-dashboard.png',
+      imageAlt: 'Locus AI VoC research dashboard: 25 interviews, hypothesis validation, and signal score distribution',
       stats: [
         { value: '25', label: 'Interviews completed' },
         { value: '12', label: 'ICP: PM / Designer' },
